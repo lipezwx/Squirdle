@@ -1,43 +1,117 @@
-Squirdle
+<div align="center">
 
-A browser-based word guessing game inspired by Wordle, featuring Pokémon names as the hidden words. Players have six attempts to identify a five-letter Pokémon name using color-coded feedback. Built entirely with HTML, CSS, and vanilla JavaScript. Based on squirdle-project.
+<img src="assets/banner.svg" alt="Squirdle banner" width="100%">
 
-Features
-Daily challenge mode
-Unlimited play mode
-Five-letter Pokémon word database
-Color-coded guess feedback
-On-screen keyboard
-Responsive design for desktop and mobile devices
-Game statistics and streak tracking
-Automatic local progress saving
-Result sharing via clipboard
-Gameplay
+<br>
 
-Players have six attempts to guess the hidden Pokémon name.
+**A Wordle-inspired guessing game where every answer is a Pokémon name.**
 
-Feedback is provided after each guess:
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![No dependencies](https://img.shields.io/badge/dependencies-none-2f80ed?style=for-the-badge)
+![License](https://img.shields.io/badge/use-educational-f2994a?style=for-the-badge)
 
-Color	Meaning
-Blue	Letter is in the correct position
-Orange	Letter exists in the word but is in the wrong position
-Dark	Letter is not in the word
-Game Modes
-Daily Mode
-Generates a single puzzle each day.
-Saves progress automatically.
-Tracks wins and streaks.
-Unlimited Mode
-Generates random Pokémon names.
-Allows continuous play without restrictions.
-Technologies
-HTML5
-CSS3
-JavaScript (Vanilla)
-Local Storage API
-Google Fonts
-Project Structure
-Plain Text
+[Play Online](#-live-demo) · [Features](#-features) · [How to Play](#-how-to-play) · [Run Locally](#-running-locally)
+
+</div>
+
+---
+
+## 📖 About
+
+**Squirdle** is a browser-based word game inspired by Wordle. Players get **six attempts** to identify a hidden **five-letter Pokémon name**, guided by color-coded feedback after each guess.
+
+It is built entirely with **HTML, CSS and vanilla JavaScript**, with no frameworks, no build step and no backend. Open the file and play.
+
+> Based on [squirdle-project](#-credits).
+
+## 📸 Screenshots
+
+<div align="center">
+
+| Daily Mode | Mid-game Feedback | Statistics |
+|:---:|:---:|:---:|
+| <img src="assets/screenshot-daily.png" alt="Daily mode" width="260"> | <img src="assets/screenshot-gameplay.png" alt="Gameplay feedback" width="260"> | <img src="assets/screenshot-stats.png" alt="Statistics" width="260"> |
+
+| Mobile View | Share Result |
+|:---:|:---:|
+| <img src="assets/screenshot-mobile.png" alt="Mobile view" width="200"> | <img src="assets/screenshot-share.png" alt="Share result" width="200"> |
+
+</div>
+
+## 🌐 Live Demo
+
+Play here: **https://lipezwx.github.io/squirdle-daily/**
+<!-- Enable GitHub Pages (Settings → Pages → Deploy from branch → main) and make sure the entry file is named index.html, or update this link. -->
+
+## ✨ Features
+
+- 📅 **Daily challenge mode**: one new puzzle every day
+- ♾️ **Unlimited mode**: random Pokémon names, play as much as you like
+- 🔤 **Five-letter Pokémon word database**
+- 🎨 **Color-coded guess feedback**
+- ⌨️ **On-screen keyboard** that tracks letter states
+- 📱 **Responsive design** for desktop and mobile
+- 📊 **Statistics and streak tracking**
+- 💾 **Automatic local progress saving**
+- 📋 **Result sharing** via clipboard
+
+## 🎮 How to Play
+
+You have **six attempts** to guess the hidden Pokémon name. After each guess, every tile changes color:
+
+| Color | Meaning |
+|:---:|---|
+| 🟦 **Blue** | The letter is in the word and in the **correct position** |
+| 🟧 **Orange** | The letter is in the word but in the **wrong position** |
+| ⬛ **Dark** | The letter is **not** in the word |
+
+### Game Modes
+
+**📅 Daily Mode**
+- Generates a single puzzle each day
+- Saves your progress automatically
+- Tracks wins and streaks
+
+**♾️ Unlimited Mode**
+- Generates random Pokémon names
+- Lets you play continuously with no limits
+
+## 🚀 Running Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/lipezwx/squirdle-daily.git
+cd squirdle-daily
+```
+
+Then open `squirdle-project.html` in any modern browser.
+
+Or serve it locally:
+
+```bash
+python -m http.server 8000
+```
+
+and go to <http://localhost:8000>.
+
+## 🧱 Tech Stack
+
+| Technology | Usage |
+|---|---|
+| HTML5 | Structure and UI |
+| CSS3 | Styling and responsive layout |
+| JavaScript (Vanilla) | Game logic, daily puzzle, stats |
+| Local Storage API | Progress and statistics persistence |
+| Google Fonts | Typography |
+
+## 🗂️ Project Structure
+
+The game lives in a single self-contained file:
+
+```text
 squirdle-project.html
 ├── User Interface
 ├── Styling
@@ -46,41 +120,27 @@ squirdle-project.html
 ├── Daily Puzzle System
 ├── Statistics Tracking
 └── Share Functionality
-Running the Project
+```
 
-Clone the repository and open the HTML file in any modern browser:
+## 💾 Data Storage
 
-Shell
-git clone <repository-url>
-cd squirdle
+Game progress and statistics are saved in your browser through the **Local Storage API**. No server or external database is required, and nothing leaves your device.
 
-Then open:
+## 🗺️ Roadmap
 
-Plain Text
-squirdle-project.html
+- [ ] Expanded Pokémon database
+- [ ] Difficulty levels
+- [ ] Hint system
+- [ ] Pokédex integration
+- [ ] Theme customization
+- [ ] Global leaderboard
 
-Alternatively, serve it locally:
+## 📄 License
 
-Shell
-python -m http.server 8000
+This project is intended for **educational and personal use**.
+Pokémon and related intellectual property belong to Nintendo, Game Freak, and The Pokémon Company. This project is not affiliated with or endorsed by them.
 
-and navigate to:
+## 🙌 Credits
 
-Plain Text
-http://localhost:8000
-Data Storage
-
-The application stores game progress and statistics locally using the browser's Local Storage API. No server or external database is required.
-
-Future Enhancements
-Expanded Pokémon database
-Difficulty levels
-Hint system
-Pokédex integration
-Theme customization
-Global leaderboard support
-License
-
-This project is intended for educational and personal use. Pokémon and related intellectual property belong to Nintendo, Game Freak, and The Pokémon Company.
-
-Created by Luiz Felipe Fernando. Based on squirdle-project.
+Created by **Luiz Felipe Fernando**.
+Based on **squirdle-project**.
