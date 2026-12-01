@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/icon.png" width="128" alt="Squirdle app icon">
+
 <img src="assets/banner.svg" alt="Squirdle banner" width="100%">
 
 <br>
