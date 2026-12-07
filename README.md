@@ -51,10 +51,11 @@ Play here: **https://lipezwx.github.io/squirdle-daily/**
 
 - 📅 **Daily challenge mode**: one new puzzle every day
 - ♾️ **Unlimited mode**: random Pokémon names, play as much as you like
-- 🔤 **Five-letter Pokémon word database**
+- 🔤 **Pokémon-only guesses**: 6 to 9 letter names from Kanto to Galar; non-Pokémon words are rejected
+- 🌊 **Tidepool visual identity**: deep-water palette, shell-plate tiles, bubbles on a win
 - 🎨 **Color-coded guess feedback**
 - ⌨️ **On-screen keyboard** that tracks letter states
-- 📱 **Responsive design** for desktop and mobile
+- 📱 **Fully dynamic mobile layout**: the board resizes to fit any screen height, instant touch keys, safe-area aware, installable to the home screen
 - 📊 **Statistics and streak tracking**
 - 💾 **Automatic local progress saving**
 - 📋 **Result sharing** via clipboard
@@ -65,9 +66,11 @@ You have **six attempts** to guess the hidden Pokémon name. After each guess, e
 
 | Color | Meaning |
 |:---:|---|
-| 🟦 **Blue** | The letter is in the word and in the **correct position** |
-| 🟧 **Orange** | The letter is in the word but in the **wrong position** |
-| ⬛ **Dark** | The letter is **not** in the word |
+| 🟦 **Aqua** | The letter is in the name and in the **correct position** |
+| 🟧 **Shell** | The letter is in the name but in the **wrong position** |
+| ⬛ **Rock** | The letter is **not** in the name |
+
+Every guess must be a **real Pokémon name** of the right length. Random words are rejected, and near-misses get a suggestion (e.g. *"Not a Pokémon. Squirtle?"*).
 
 ### Game Modes
 
@@ -89,7 +92,7 @@ git clone https://github.com/lipezwx/squirdle-daily.git
 cd squirdle-daily
 ```
 
-Then open `squirdle-project.html` in any modern browser.
+Then open `index.html` in any modern browser.
 
 Or serve it locally:
 
@@ -114,7 +117,7 @@ and go to <http://localhost:8000>.
 The game lives in a single self-contained file:
 
 ```text
-squirdle-project.html
+index.html
 ├── User Interface
 ├── Styling
 ├── Pokémon Word Database
@@ -123,6 +126,10 @@ squirdle-project.html
 ├── Statistics Tracking
 └── Share Functionality
 ```
+
+## 🎨 App Icon
+
+The icon lives at `assets/icon.png` (512×512 PNG). It is used for the README, the in-game logo, the browser favicon, the home-screen icon and `manifest.webmanifest`, so replacing that one file updates it everywhere.
 
 ## 💾 Data Storage
 

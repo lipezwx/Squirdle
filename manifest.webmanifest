@@ -1,0 +1,13 @@
+{
+  "name": "Squirdle",
+  "short_name": "Squirdle",
+  "description": "Guess the hidden Pokémon in six tries.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#041820",
+  "theme_color": "#06212b",
+  "icons": [
+    { "src": "assets/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
