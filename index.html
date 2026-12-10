@@ -3,70 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Squirdle – Daily Pokémon Wordle</title>
+<meta name="description" content="Guess the hidden Pokémon in six tries. A new daily puzzle with every Pokémon from Kanto to Paldea, an unlimited mode and a region hint. Free, no ads, no sign-up.">
 <meta name="theme-color" content="#06212b">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://squirdle-daily.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Squirdle">
+<meta property="og:title" content="Squirdle – Daily Pokémon Wordle">
+<meta property="og:description" content="Guess the hidden Pokémon in six tries. All 1025 Pokémon, daily and unlimited modes, region hint.">
+<meta property="og:url" content="https://squirdle-daily.vercel.app/">
+<meta property="og:image" content="https://squirdle-daily.vercel.app/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Squirdle: a Wordle-style board spelling SQUIRTLE">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Squirdle">
-<meta name="description" content="Guess the hidden Pokémon in six tries. A new tidepool every day.">
-<title>Squirdle – Daily Pokémon Word Game</title>
-<link rel="icon" type="image/png" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Squirdle","url":"https://squirdle-daily.vercel.app/","description":"Daily Wordle-style game where every answer is a Pokémon name.","genre":["Puzzle","Word game"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>
-/* ===== Squirdle identity: "Tidepool" =====
-   Deep water, shell-plate tiles, foam-white type.
-   Aqua  = right spot (water)   Amber = wrong spot (shell)   Slate = not in name (rock) */
+/* Squirdle "Tidepool": deep water, shell-plate tiles, foam-white type.
+   Aqua = right spot (water)   Shell = wrong spot   Rock = not in the name */
 :root{
-  color-scheme:dark;
-  --abyss:#041820;--deep:#06212b;--tide:#0b3442;--foam:#eafcff;--mist:#8fb7c2;--reef:#14485a;
+  --abyss:#041820;--deep:#06212b;--tide:#0b3442;--foam:#eafcff;--mist:#8fb7c2;
   --aqua:#35d0e0;--aqua-ink:#022a31;--shell:#f4b34c;--shell-ink:#3a2300;--rock:#173039;--rock-ink:#5f8592;
-  --tile-bg:#0a2c38;--tile-line:#1d5466;--tile-fill:#5fb9cc;
-  --key:#13414f;--key-hi:#1b5465;
+  --tile-bg:#0a2c38;--tile-line:#1d5466;--tile-fill:#5fb9cc;--key:#13414f;--key-hi:#1b5465;
   --disp:"Fredoka","Trebuchet MS",system-ui,sans-serif;--ui:"Nunito",system-ui,sans-serif;
-  --r:12px;--gap:6px;--tile:56px;--key-h:clamp(42px,7.2dvh,58px);
+  --gap:6px;--tile:56px;--key-h:clamp(42px,7dvh,58px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 html{background:var(--abyss)}
-body{margin:0;color:var(--foam);font-family:var(--ui);overflow:hidden;overscroll-behavior:none;
-  background:var(--deep);
+body{margin:0;color:var(--foam);font-family:var(--ui);background:var(--deep);overflow:hidden;overscroll-behavior:none;
   -webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
 
-#app{position:relative;height:100dvh;width:100%;max-width:560px;margin:0 auto;display:grid;
-  grid-template-rows:auto auto 1fr auto;
+#app{height:100dvh;width:100%;max-width:560px;margin:0 auto;display:grid;grid-template-rows:auto auto 1fr auto;
   padding:env(safe-area-inset-top,0) max(8px,env(safe-area-inset-right,0)) env(safe-area-inset-bottom,0) max(8px,env(safe-area-inset-left,0))}
 
-header{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;padding:10px 4px 6px}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
-.brand img{width:clamp(34px,6dvh,46px);height:clamp(34px,6dvh,46px);object-fit:contain;
-  }
-h1{margin:0;font:700 clamp(26px,5.2dvh,38px)/1 var(--disp);letter-spacing:.04em;
-  color:var(--foam)}
-h1 span{color:var(--shell);-webkit-text-fill-color:var(--shell)}
+header{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;padding:10px 4px 4px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px}
+.brand img{width:clamp(34px,5.6dvh,44px);height:auto}
+h1{margin:0;font:700 clamp(26px,5dvh,36px)/1 var(--disp);letter-spacing:.04em}
 .ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--tile-line);background:var(--tide);color:var(--mist);
-  font:700 17px var(--disp);cursor:pointer;display:grid;place-items:center}
-.ib:active{transform:scale(.94)}
+  font:700 17px var(--disp);cursor:pointer;display:grid;place-items:center;padding:0}
 .ib svg{width:20px;height:20px}
 
-.bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:2px 0 4px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:4px 0}
 #mode{display:flex;padding:3px;border-radius:999px;background:var(--abyss);border:1px solid var(--tile-line)}
-#mode button{border:0;background:transparent;color:var(--mist);font:800 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;cursor:pointer}
-#mode button.on{background:var(--aqua);color:var(--aqua-ink)}
-#len{font:800 11px var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mist);padding:7px 11px;border-radius:999px;border:1px dashed var(--tile-line)}
+#mode button{border:0;background:none;color:var(--mist);font:800 13px var(--ui);padding:6px 15px;border-radius:999px;cursor:pointer}
+#mode button[aria-pressed=true]{background:var(--aqua);color:var(--aqua-ink)}
+.info{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--tile-line);
+  background:none;color:var(--mist);font:800 13px var(--ui);white-space:nowrap}
+.pill svg{width:15px;height:15px;flex:none}
+#hint{color:var(--foam);cursor:pointer;border-style:dashed}
+#hint.on{background:var(--shell);border:1px solid var(--shell);color:var(--shell-ink);cursor:default}
 
 #stage{position:relative;min-height:0;display:grid;place-items:center;padding:4px 0}
 #board{display:grid;gap:var(--gap)}
 .row{display:grid;gap:var(--gap);grid-auto-flow:column}
 .t{width:var(--tile);height:var(--tile);border-radius:calc(var(--tile)*.22);display:grid;place-items:center;
   font:700 calc(var(--tile)*.52)/1 var(--disp);text-transform:uppercase;color:var(--foam);
-  background:var(--tile-bg);border:2px solid var(--tile-line);
-  box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.04)}
+  background:var(--tile-bg);border:2px solid var(--tile-line);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
 .t.f{border-color:var(--tile-fill);background:#0e3e4e}
 .t.pop{animation:pop .12s}@keyframes pop{50%{transform:scale(1.08)}}
-.t.rv{animation:flip .5s both}@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.t.rv{animation:flip .5s both}@keyframes flip{50%{transform:rotateX(90deg)}}
 .t.ok{background:var(--aqua);border-color:#7cecf5;color:var(--aqua-ink);box-shadow:inset 0 -4px 0 rgba(0,60,70,.35)}
 .t.pr{background:var(--shell);border-color:#ffd690;color:var(--shell-ink);box-shadow:inset 0 -4px 0 rgba(90,50,0,.3)}
 .t.no{background:var(--rock);border-color:#203f4a;color:var(--rock-ink);box-shadow:none}
@@ -80,177 +91,271 @@ h1 span{color:var(--shell);-webkit-text-fill-color:var(--shell)}
 
 #kb{display:flex;flex-direction:column;gap:7px;padding:6px 0 10px}
 .kr{display:flex;gap:5px;justify-content:center}
+.kr.mid{padding:0 4.5%}
 .k{flex:1 1 0;min-width:0;height:var(--key-h);border:0;border-radius:10px;background:var(--key);color:var(--foam);
   font:600 clamp(14px,2.2dvh,18px) var(--disp);cursor:pointer;padding:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3);touch-action:manipulation}
 .k:active,.k.down{background:var(--key-hi);transform:translateY(1px)}
-.k.w{flex:1.5 1 0;font:800 11px var(--ui);letter-spacing:.08em}
+.k.w{flex:1.5 1 0;font:800 12px var(--ui)}
 .k.w svg{width:22px;height:22px}
 .k.ok{background:var(--aqua);color:var(--aqua-ink)}.k.pr{background:var(--shell);color:var(--shell-ink)}.k.no{background:#0a222a;color:#3d5f6a;box-shadow:none}
-.kr.mid{padding:0 4.5%}
 
-/* sheets (end + help) */
+/* sheets */
 .scrim{position:fixed;inset:0;background:rgba(2,12,16,.82);display:none;z-index:10;align-items:flex-end;justify-content:center}
 .scrim.on{display:flex}
-.sheet{width:100%;max-width:520px;max-height:88dvh;overflow:auto;background:var(--tide);border:1px solid var(--tile-line);border-bottom:0;
-  border-radius:24px 24px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom,0));text-align:center;animation:rise .28s cubic-bezier(.2,.9,.3,1.2);line-height:1.55;font-size:15px;-webkit-user-select:text;user-select:text}
+.sheet{width:100%;max-width:520px;max-height:90dvh;overflow:auto;background:var(--tide);border:1px solid var(--tile-line);border-bottom:0;
+  border-radius:24px 24px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom,0));text-align:center;animation:rise .28s cubic-bezier(.2,.9,.3,1.2);
+  line-height:1.55;font-size:15px;-webkit-user-select:text;user-select:text}
 @keyframes rise{from{transform:translateY(40px);opacity:0}}
 @media (min-width:700px) and (min-height:600px){.scrim{align-items:center}.sheet{border-radius:24px;border-bottom:1px solid var(--tile-line)}}
 .grab{width:42px;height:5px;border-radius:9px;background:var(--tile-line);margin:-6px auto 12px}
 .sheet h2{font:700 24px var(--disp);margin:4px 0 2px}
-.sheet .spr{width:min(150px,30dvh);height:min(150px,30dvh);object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
-.sheet .dex{color:var(--mist);font-weight:800;font-size:13px;letter-spacing:.1em}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.sheet p{margin:8px 0}
+.spr{width:min(150px,26dvh);height:min(150px,26dvh);object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.meta{color:var(--mist);font-weight:800;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}
 .stats div{background:var(--deep);border:1px solid var(--tile-line);border-radius:14px;padding:8px 4px}
-.stats b{display:block;font:700 22px var(--disp)}.stats span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.stats b{display:block;font:700 22px var(--disp)}.stats span{font-size:12px;color:var(--mist)}
+.dist{display:grid;grid-template-columns:14px 1fr;gap:4px 8px;align-items:center;margin:0 0 12px;text-align:left;font:700 13px var(--disp)}
+.dist i{display:block;min-width:26px;padding:2px 8px;border-radius:6px;background:var(--rock);color:var(--foam);font-style:normal;text-align:right}
+.dist i.me{background:var(--aqua);color:var(--aqua-ink)}
 .btn{background:var(--aqua);color:var(--aqua-ink);border:0;border-radius:999px;padding:12px 26px;margin:6px 4px;font:700 15px var(--disp);cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,60,70,.35)}
-.btn.alt{background:transparent;color:var(--foam);border:1px solid var(--tile-line);box-shadow:none}
-.sheet small{display:block;color:var(--mist);font-size:12px;margin-top:6px}
-.demo{display:flex;gap:5px;justify-content:center;margin:8px 0 4px}.demo .t{--tile:38px}
-.sheet p{margin:8px 0}.sheet ul{text-align:left;padding-left:20px;margin:8px 0}
+.btn.alt{background:none;color:var(--foam);border:1px solid var(--tile-line);box-shadow:none}
+.sheet small{display:block;color:var(--mist);font-size:13px;margin-top:8px}
+.demo{display:flex;gap:5px;justify-content:center;margin:10px 0 2px}.demo .t{--tile:38px}
 
-/* bubbles on win */
 .bub{position:fixed;bottom:-30px;border-radius:50%;border:2px solid rgba(191,246,255,.7);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),rgba(53,208,224,.08) 60%);pointer-events:none;z-index:20;animation:up linear forwards}
 @keyframes up{to{transform:translate3d(var(--dx),-115dvh,0);opacity:.2}}
 
-@media (hover:hover){.k:hover{background:var(--key-hi)}.ib:hover{color:var(--foam);border-color:var(--aqua)}}
+@media (hover:hover){.k:hover{background:var(--key-hi)}.ib:hover,#hint:not(.on):hover{color:var(--foam);border-color:var(--aqua)}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <button class="ib" id="hb" aria-label="How to play">?</button>
-    <div class="brand"><img src="assets/icon.png" alt="" onerror="this.style.display='none'"><h1>SQUIR<span>DLE</span></h1></div>
-    <button class="ib" id="sb" aria-label="Statistics"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1.5"/><rect x="10" y="7" width="4" height="14" rx="1.5"/><rect x="17" y="3" width="4" height="18" rx="1.5"/></svg></button>
+    <button class="ib" id="hb" type="button" aria-label="How to play">?</button>
+    <div class="brand"><img src="assets/icon-192.png" alt="" width="44" height="44"><h1>SQUIRDLE</h1></div>
+    <button class="ib" id="sb" type="button" aria-label="Statistics"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1.5"/><rect x="10" y="7" width="4" height="14" rx="1.5"/><rect x="17" y="3" width="4" height="18" rx="1.5"/></svg></button>
   </header>
-  <div class="bar"><div id="mode"><button data-m="daily">Daily</button><button data-m="unlimited">Unlimited</button></div><div id="len"></div></div>
+  <div class="bar">
+    <div id="mode"><button type="button" data-m="daily">Daily</button><button type="button" data-m="unlimited">Unlimited</button></div>
+    <div class="info"><span class="pill" id="len"></span><button class="pill" id="hint" type="button"></button></div>
+  </div>
   <div id="stage"><div id="toast" role="status" aria-live="polite"></div><div id="board" aria-label="Guesses"></div></div>
   <div id="kb"></div>
 </div>
-<div class="scrim" id="endS"><div class="sheet" id="end"></div></div>
-<div class="scrim" id="helpS"><div class="sheet">
-  <div class="grab"></div><h2>How to play</h2>
-  <p>Find the hidden <b>Pokémon</b> (Kanto to Galar, 6 to 9 letters) in <b>6 tries</b>. Every guess must be a real Pokémon name with the right number of letters.</p>
-  <div class="demo"><div class="t ok">S</div><div class="t">Q</div><div class="t">U</div><div class="t">I</div><div class="t">R</div></div><small><b style="color:var(--aqua)">Aqua</b>: right letter, right spot</small>
-  <div class="demo"><div class="t">P</div><div class="t pr">S</div><div class="t">Y</div><div class="t">D</div><div class="t">U</div></div><small><b style="color:var(--shell)">Shell</b>: in the name, wrong spot</small>
-  <div class="demo"><div class="t">G</div><div class="t">O</div><div class="t no">L</div><div class="t">E</div><div class="t">M</div></div><small><b>Rock</b>: not in the name</small>
-  <p><b>Daily</b> gives everyone the same Pokémon each day. <b>Unlimited</b> gives you a new one whenever you want.</p>
-  <button class="btn" data-close>Let's dive in</button>
+<div class="scrim" id="endS"><div class="sheet" id="end" role="dialog" aria-modal="true"></div></div>
+<div class="scrim" id="helpS"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ht">
+  <div class="grab"></div><h2 id="ht">How to play</h2>
+  <p>Find the hidden <b>Pokémon</b> in <b>6 tries</b>. Every guess must be a real Pokémon name with the same number of letters as the answer.</p>
+  <div class="demo"><div class="t ok">E</div><div class="t">E</div><div class="t">V</div><div class="t">E</div><div class="t">E</div></div><small><b style="color:var(--aqua)">Aqua</b>: right letter, right spot</small>
+  <div class="demo"><div class="t">A</div><div class="t">B</div><div class="t pr">S</div><div class="t">O</div><div class="t">L</div></div><small><b style="color:var(--shell)">Shell</b>: in the name, wrong spot</small>
+  <div class="demo"><div class="t">D</div><div class="t">I</div><div class="t no">T</div><div class="t">T</div><div class="t">O</div></div><small><b>Rock</b>: not in the name</small>
+  <p>Stuck? <b>Region hint</b> shows where the Pokémon debuted, from Kanto to Paldea. Your shared result mentions it.</p>
+  <p><b>Daily</b> is the same Pokémon for everyone, new at midnight. <b>Unlimited</b> deals a new one whenever you want.</p>
+  <button class="btn" type="button" data-close>Start guessing</button>
 </div></div>
 <script>
-// Pokémon #1-#898 (Kanto to Galar). Order = National Dex number (used for the sprite).
-var DEX="Bulbasaur Ivysaur Venusaur Charmander Charmeleon Charizard Squirtle Wartortle Blastoise Caterpie Metapod Butterfree Weedle Kakuna Beedrill Pidgey Pidgeotto Pidgeot Rattata Raticate Spearow Fearow Ekans Arbok Pikachu Raichu Sandshrew Sandslash Nidoran Nidorina Nidoqueen Nidoran Nidorino Nidoking Clefairy Clefable Vulpix Ninetales Jigglypuff Wigglytuff Zubat Golbat Oddish Gloom Vileplume Paras Parasect Venonat Venomoth Diglett Dugtrio Meowth Persian Psyduck Golduck Mankey Primeape Growlithe Arcanine Poliwag Poliwhirl Poliwrath Abra Kadabra Alakazam Machop Machoke Machamp Bellsprout Weepinbell Victreebel Tentacool Tentacruel Geodude Graveler Golem Ponyta Rapidash Slowpoke Slowbro Magnemite Magneton Farfetchd Doduo Dodrio Seel Dewgong Grimer Muk Shellder Cloyster Gastly Haunter Gengar Onix Drowzee Hypno Krabby Kingler Voltorb Electrode Exeggcute Exeggutor Cubone Marowak Hitmonlee Hitmonchan Lickitung Koffing Weezing Rhyhorn Rhydon Chansey Tangela Kangaskhan Horsea Seadra Goldeen Seaking Staryu Starmie Mrmime Scyther Jynx Electabuzz Magmar Pinsir Tauros Magikarp Gyarados Lapras Ditto Eevee Vaporeon Jolteon Flareon Porygon Omanyte Omastar Kabuto Kabutops Aerodactyl Snorlax Articuno Zapdos Moltres Dratini Dragonair Dragonite Mewtwo Mew Chikorita Bayleef Meganium Cyndaquil Quilava Typhlosion Totodile Croconaw Feraligatr Sentret Furret Hoothoot Noctowl Ledyba Ledian Spinarak Ariados Crobat Chinchou Lanturn Pichu Cleffa Igglybuff Togepi Togetic Natu Xatu Mareep Flaaffy Ampharos Bellossom Marill Azumarill Sudowoodo Politoed Hoppip Skiploom Jumpluff Aipom Sunkern Sunflora Yanma Wooper Quagsire Espeon Umbreon Murkrow Slowking Misdreavus Unown Wobbuffet Girafarig Pineco Forretress Dunsparce Gligar Steelix Snubbull Granbull Qwilfish Scizor Shuckle Heracross Sneasel Teddiursa Ursaring Slugma Magcargo Swinub Piloswine Corsola Remoraid Octillery Delibird Mantine Skarmory Houndour Houndoom Kingdra Phanpy Donphan Porygon Stantler Smeargle Tyrogue Hitmontop Smoochum Elekid Magby Miltank Blissey Raikou Entei Suicune Larvitar Pupitar Tyranitar Lugia Hooh Celebi Treecko Grovyle Sceptile Torchic Combusken Blaziken Mudkip Marshtomp Swampert Poochyena Mightyena Zigzagoon Linoone Wurmple Silcoon Beautifly Cascoon Dustox Lotad Lombre Ludicolo Seedot Nuzleaf Shiftry Taillow Swellow Wingull Pelipper Ralts Kirlia Gardevoir Surskit Masquerain Shroomish Breloom Slakoth Vigoroth Slaking Nincada Ninjask Shedinja Whismur Loudred Exploud Makuhita Hariyama Azurill Nosepass Skitty Delcatty Sableye Mawile Aron Lairon Aggron Meditite Medicham Electrike Manectric Plusle Minun Volbeat Illumise Roselia Gulpin Swalot Carvanha Sharpedo Wailmer Wailord Numel Camerupt Torkoal Spoink Grumpig Spinda Trapinch Vibrava Flygon Cacnea Cacturne Swablu Altaria Zangoose Seviper Lunatone Solrock Barboach Whiscash Corphish Crawdaunt Baltoy Claydol Lileep Cradily Anorith Armaldo Feebas Milotic Castform Kecleon Shuppet Banette Duskull Dusclops Tropius Chimecho Absol Wynaut Snorunt Glalie Spheal Sealeo Walrein Clamperl Huntail Gorebyss Relicanth Luvdisc Bagon Shelgon Salamence Beldum Metang Metagross Regirock Regice Registeel Latias Latios Kyogre Groudon Rayquaza Jirachi Deoxys Turtwig Grotle Torterra Chimchar Monferno Infernape Piplup Prinplup Empoleon Starly Staravia Staraptor Bidoof Bibarel Kricketot Kricketune Shinx Luxio Luxray Budew Roserade Cranidos Rampardos Shieldon Bastiodon Burmy Wormadam Mothim Combee Vespiquen Pachirisu Buizel Floatzel Cherubi Cherrim Shellos Gastrodon Ambipom Drifloon Drifblim Buneary Lopunny Mismagius Honchkrow Glameow Purugly Chingling Stunky Skuntank Bronzor Bronzong Bonsly Mimejr Happiny Chatot Spiritomb Gible Gabite Garchomp Munchlax Riolu Lucario Hippopotas Hippowdon Skorupi Drapion Croagunk Toxicroak Carnivine Finneon Lumineon Mantyke Snover Abomasnow Weavile Magnezone Lickilicky Rhyperior Tangrowth Electivire Magmortar Togekiss Yanmega Leafeon Glaceon Gliscor Mamoswine Porygonz Gallade Probopass Dusknoir Froslass Rotom Uxie Mesprit Azelf Dialga Palkia Heatran Regigigas Giratina Cresselia Phione Manaphy Darkrai Shaymin Arceus Victini Snivy Servine Serperior Tepig Pignite Emboar Oshawott Dewott Samurott Patrat Watchog Lillipup Herdier Stoutland Purrloin Liepard Pansage Simisage Pansear Simisear Panpour Simipour Munna Musharna Pidove Tranquill Unfezant Blitzle Zebstrika Roggenrola Boldore Gigalith Woobat Swoobat Drilbur Excadrill Audino Timburr Gurdurr Conkeldurr Tympole Palpitoad Seismitoad Throh Sawk Sewaddle Swadloon Leavanny Venipede Whirlipede Scolipede Cottonee Whimsicott Petilil Lilligant Basculin Sandile Krokorok Krookodile Darumaka Darmanitan Maractus Dwebble Crustle Scraggy Scrafty Sigilyph Yamask Cofagrigus Tirtouga Carracosta Archen Archeops Trubbish Garbodor Zorua Zoroark Minccino Cinccino Gothita Gothorita Gothitelle Solosis Duosion Reuniclus Ducklett Swanna Vanillite Vanillish Vanilluxe Deerling Sawsbuck Emolga Karrablast Escavalier Foongus Amoonguss Frillish Jellicent Alomomola Joltik Galvantula Ferroseed Ferrothorn Klink Klang Klinklang Tynamo Eelektrik Eelektross Elgyem Beheeyem Litwick Lampent Chandelure Axew Fraxure Haxorus Cubchoo Beartic Cryogonal Shelmet Accelgor Stunfisk Mienfoo Mienshao Druddigon Golett Golurk Pawniard Bisharp Bouffalant Rufflet Braviary Vullaby Mandibuzz Heatmor Durant Deino Zweilous Hydreigon Larvesta Volcarona Cobalion Terrakion Virizion Tornadus Thundurus Reshiram Zekrom Landorus Kyurem Keldeo Meloetta Genesect Chespin Quilladin Chesnaught Fennekin Braixen Delphox Froakie Frogadier Greninja Bunnelby Diggersby Fletchling Fletchinder Talonflame Scatterbug Spewpa Vivillon Litleo Pyroar Flabebe Floette Florges Skiddo Gogoat Pancham Pangoro Furfrou Espurr Meowstic Honedge Doublade Aegislash Spritzee Aromatisse Swirlix Slurpuff Inkay Malamar Binacle Barbaracle Skrelp Dragalge Clauncher Clawitzer Helioptile Heliolisk Tyrunt Tyrantrum Amaura Aurorus Sylveon Hawlucha Dedenne Carbink Goomy Sliggoo Goodra Klefki Phantump Trevenant Pumpkaboo Gourgeist Bergmite Avalugg Noibat Noivern Xerneas Yveltal Zygarde Diancie Hoopa Volcanion Rowlet Dartrix Decidueye Litten Torracat Incineroar Popplio Brionne Primarina Pikipek Trumbeak Toucannon Yungoos Gumshoos Grubbin Charjabug Vikavolt Crabrawler Crabominable Oricorio Cutiefly Ribombee Rockruff Lycanroc Wishiwashi Mareanie Toxapex Mudbray Mudsdale Dewpider Araquanid Fomantis Lurantis Morelull Shiinotic Salandit Salazzle Stufful Bewear Bounsweet Steenee Tsareena Comfey Oranguru Passimian Wimpod Golisopod Sandygast Palossand Pyukumuku Typenull Silvally Minior Komala Turtonator Togedemaru Mimikyu Bruxish Drampa Dhelmise Jangmoo Hakamoo Kommoo Tapukoko Tapulele Tapubulu Tapufini Cosmog Cosmoem Solgaleo Lunala Nihilego Buzzwole Pheromosa Xurkitree Celesteela Kartana Guzzlord Necrozma Magearna Marshadow Poipole Naganadel Stakataka Blacephalon Zeraora Meltan Melmetal Grookey Thwackey Rillaboom Scorbunny Raboot Cinderace Sobble Drizzile Inteleon Skwovet Greedent Rookidee Corvisquire Corviknight Blipbug Dottler Orbeetle Nickit Thievul Gossifleur Eldegoss Wooloo Dubwool Chewtle Drednaw Yamper Boltund Rolycoly Carkol Coalossal Applin Flapple Appletun Silicobra Sandaconda Cramorant Arrokuda Barraskewda Toxel Toxtricity Sizzlipede Centiskorch Clobbopus Grapploct Sinistea Polteageist Hatenna Hattrem Hatterene Impidimp Morgrem Grimmsnarl Obstagoon Perrserker Cursola Sirfetchd Mrrime Runerigus Milcery Alcremie Falinks Pincurchin Snom Frosmoth Stonjourner Eiscue Indeedee Morpeko Cufant Copperajah Dracozolt Arctozolt Dracovish Arctovish Duraludon Dreepy Drakloak Dragapult Zacian Zamazenta Eternatus Kubfu Urshifu Zarude Regieleki Regidrago Glastrier Spectrier Calyrex".toUpperCase().split(" ");
-var MINL=6,MAXL=9,MAX=6,LEN=6;
-var BY={},VALID={};for(var L=MINL;L<=MAXL;L++){BY[L]=[];VALID[L]={}}
-DEX.forEach(function(n,i){var L=n.length;if(L<MINL||L>MAXL)return;if(!VALID[L][n]){VALID[L][n]=1;BY[L].push({n:n,id:i+1})}});
-var LENS=[];for(L=MINL;L<=MAXL;L++)if(BY[L].length)LENS.push(L);
-var ANS="",ID=0;
-function sprite(id){return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/"+id+".png"}
-function spriteSmall(id){return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/"+id+".png"}
-function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-function ymd(x){return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
-var today=new Date(),DAY=ymd(today);
-function ld(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
-function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var mode=ld("squirdle-mode","daily"),lastAns="",anim=-1,guesses=[],cur="",done=false,won=false,busy=false,KEY="squirdle-"+DAY;
-var $=function(id){return document.getElementById(id)},board=$("board"),toastEl=$("toast"),kb=$("kb");
+"use strict";
+/* ---------- Pokédex: #1-#1025 in National Dex order (tools/build_dex.py).
+   "*" = accepted as a guess, never an answer (Mr. Mime, Ho-Oh, Iron Valiant...). */
+const DEX="BULBASAUR IVYSAUR VENUSAUR CHARMANDER CHARMELEON CHARIZARD SQUIRTLE WARTORTLE BLASTOISE CATERPIE METAPOD BUTTERFREE WEEDLE KAKUNA BEEDRILL PIDGEY PIDGEOTTO PIDGEOT RATTATA RATICATE SPEAROW FEAROW EKANS ARBOK PIKACHU RAICHU SANDSHREW SANDSLASH *NIDORAN NIDORINA NIDOQUEEN *NIDORAN NIDORINO NIDOKING CLEFAIRY CLEFABLE VULPIX NINETALES JIGGLYPUFF WIGGLYTUFF ZUBAT GOLBAT ODDISH GLOOM VILEPLUME PARAS PARASECT VENONAT VENOMOTH DIGLETT DUGTRIO MEOWTH PERSIAN PSYDUCK GOLDUCK MANKEY PRIMEAPE GROWLITHE ARCANINE POLIWAG POLIWHIRL POLIWRATH ABRA KADABRA ALAKAZAM MACHOP MACHOKE MACHAMP BELLSPROUT WEEPINBELL VICTREEBEL TENTACOOL TENTACRUEL GEODUDE GRAVELER GOLEM PONYTA RAPIDASH SLOWPOKE SLOWBRO MAGNEMITE MAGNETON *FARFETCHD DODUO DODRIO SEEL DEWGONG GRIMER MUK SHELLDER CLOYSTER GASTLY HAUNTER GENGAR ONIX DROWZEE HYPNO KRABBY KINGLER VOLTORB ELECTRODE EXEGGCUTE EXEGGUTOR CUBONE MAROWAK HITMONLEE HITMONCHAN LICKITUNG KOFFING WEEZING RHYHORN RHYDON CHANSEY TANGELA KANGASKHAN HORSEA SEADRA GOLDEEN SEAKING STARYU STARMIE *MRMIME SCYTHER JYNX ELECTABUZZ MAGMAR PINSIR TAUROS MAGIKARP GYARADOS LAPRAS DITTO EEVEE VAPOREON JOLTEON FLAREON PORYGON OMANYTE OMASTAR KABUTO KABUTOPS AERODACTYL SNORLAX ARTICUNO ZAPDOS MOLTRES DRATINI DRAGONAIR DRAGONITE MEWTWO MEW CHIKORITA BAYLEEF MEGANIUM CYNDAQUIL QUILAVA TYPHLOSION TOTODILE CROCONAW FERALIGATR SENTRET FURRET HOOTHOOT NOCTOWL LEDYBA LEDIAN SPINARAK ARIADOS CROBAT CHINCHOU LANTURN PICHU CLEFFA IGGLYBUFF TOGEPI TOGETIC NATU XATU MAREEP FLAAFFY AMPHAROS BELLOSSOM MARILL AZUMARILL SUDOWOODO POLITOED HOPPIP SKIPLOOM JUMPLUFF AIPOM SUNKERN SUNFLORA YANMA WOOPER QUAGSIRE ESPEON UMBREON MURKROW SLOWKING MISDREAVUS UNOWN WOBBUFFET GIRAFARIG PINECO FORRETRESS DUNSPARCE GLIGAR STEELIX SNUBBULL GRANBULL QWILFISH SCIZOR SHUCKLE HERACROSS SNEASEL TEDDIURSA URSARING SLUGMA MAGCARGO SWINUB PILOSWINE CORSOLA REMORAID OCTILLERY DELIBIRD MANTINE SKARMORY HOUNDOUR HOUNDOOM KINGDRA PHANPY DONPHAN *PORYGON STANTLER SMEARGLE TYROGUE HITMONTOP SMOOCHUM ELEKID MAGBY MILTANK BLISSEY RAIKOU ENTEI SUICUNE LARVITAR PUPITAR TYRANITAR LUGIA *HOOH CELEBI TREECKO GROVYLE SCEPTILE TORCHIC COMBUSKEN BLAZIKEN MUDKIP MARSHTOMP SWAMPERT POOCHYENA MIGHTYENA ZIGZAGOON LINOONE WURMPLE SILCOON BEAUTIFLY CASCOON DUSTOX LOTAD LOMBRE LUDICOLO SEEDOT NUZLEAF SHIFTRY TAILLOW SWELLOW WINGULL PELIPPER RALTS KIRLIA GARDEVOIR SURSKIT MASQUERAIN SHROOMISH BRELOOM SLAKOTH VIGOROTH SLAKING NINCADA NINJASK SHEDINJA WHISMUR LOUDRED EXPLOUD MAKUHITA HARIYAMA AZURILL NOSEPASS SKITTY DELCATTY SABLEYE MAWILE ARON LAIRON AGGRON MEDITITE MEDICHAM ELECTRIKE MANECTRIC PLUSLE MINUN VOLBEAT ILLUMISE ROSELIA GULPIN SWALOT CARVANHA SHARPEDO WAILMER WAILORD NUMEL CAMERUPT TORKOAL SPOINK GRUMPIG SPINDA TRAPINCH VIBRAVA FLYGON CACNEA CACTURNE SWABLU ALTARIA ZANGOOSE SEVIPER LUNATONE SOLROCK BARBOACH WHISCASH CORPHISH CRAWDAUNT BALTOY CLAYDOL LILEEP CRADILY ANORITH ARMALDO FEEBAS MILOTIC CASTFORM KECLEON SHUPPET BANETTE DUSKULL DUSCLOPS TROPIUS CHIMECHO ABSOL WYNAUT SNORUNT GLALIE SPHEAL SEALEO WALREIN CLAMPERL HUNTAIL GOREBYSS RELICANTH LUVDISC BAGON SHELGON SALAMENCE BELDUM METANG METAGROSS REGIROCK REGICE REGISTEEL LATIAS LATIOS KYOGRE GROUDON RAYQUAZA JIRACHI DEOXYS TURTWIG GROTLE TORTERRA CHIMCHAR MONFERNO INFERNAPE PIPLUP PRINPLUP EMPOLEON STARLY STARAVIA STARAPTOR BIDOOF BIBAREL KRICKETOT KRICKETUNE SHINX LUXIO LUXRAY BUDEW ROSERADE CRANIDOS RAMPARDOS SHIELDON BASTIODON BURMY WORMADAM MOTHIM COMBEE VESPIQUEN PACHIRISU BUIZEL FLOATZEL CHERUBI CHERRIM SHELLOS GASTRODON AMBIPOM DRIFLOON DRIFBLIM BUNEARY LOPUNNY MISMAGIUS HONCHKROW GLAMEOW PURUGLY CHINGLING STUNKY SKUNTANK BRONZOR BRONZONG BONSLY *MIMEJR HAPPINY CHATOT SPIRITOMB GIBLE GABITE GARCHOMP MUNCHLAX RIOLU LUCARIO HIPPOPOTAS HIPPOWDON SKORUPI DRAPION CROAGUNK TOXICROAK CARNIVINE FINNEON LUMINEON MANTYKE SNOVER ABOMASNOW WEAVILE MAGNEZONE LICKILICKY RHYPERIOR TANGROWTH ELECTIVIRE MAGMORTAR TOGEKISS YANMEGA LEAFEON GLACEON GLISCOR MAMOSWINE *PORYGONZ GALLADE PROBOPASS DUSKNOIR FROSLASS ROTOM UXIE MESPRIT AZELF DIALGA PALKIA HEATRAN REGIGIGAS GIRATINA CRESSELIA PHIONE MANAPHY DARKRAI SHAYMIN ARCEUS VICTINI SNIVY SERVINE SERPERIOR TEPIG PIGNITE EMBOAR OSHAWOTT DEWOTT SAMUROTT PATRAT WATCHOG LILLIPUP HERDIER STOUTLAND PURRLOIN LIEPARD PANSAGE SIMISAGE PANSEAR SIMISEAR PANPOUR SIMIPOUR MUNNA MUSHARNA PIDOVE TRANQUILL UNFEZANT BLITZLE ZEBSTRIKA ROGGENROLA BOLDORE GIGALITH WOOBAT SWOOBAT DRILBUR EXCADRILL AUDINO TIMBURR GURDURR CONKELDURR TYMPOLE PALPITOAD SEISMITOAD THROH SAWK SEWADDLE SWADLOON LEAVANNY VENIPEDE WHIRLIPEDE SCOLIPEDE COTTONEE WHIMSICOTT PETILIL LILLIGANT BASCULIN SANDILE KROKOROK KROOKODILE DARUMAKA DARMANITAN MARACTUS DWEBBLE CRUSTLE SCRAGGY SCRAFTY SIGILYPH YAMASK COFAGRIGUS TIRTOUGA CARRACOSTA ARCHEN ARCHEOPS TRUBBISH GARBODOR ZORUA ZOROARK MINCCINO CINCCINO GOTHITA GOTHORITA GOTHITELLE SOLOSIS DUOSION REUNICLUS DUCKLETT SWANNA VANILLITE VANILLISH VANILLUXE DEERLING SAWSBUCK EMOLGA KARRABLAST ESCAVALIER FOONGUS AMOONGUSS FRILLISH JELLICENT ALOMOMOLA JOLTIK GALVANTULA FERROSEED FERROTHORN KLINK KLANG KLINKLANG TYNAMO EELEKTRIK EELEKTROSS ELGYEM BEHEEYEM LITWICK LAMPENT CHANDELURE AXEW FRAXURE HAXORUS CUBCHOO BEARTIC CRYOGONAL SHELMET ACCELGOR STUNFISK MIENFOO MIENSHAO DRUDDIGON GOLETT GOLURK PAWNIARD BISHARP BOUFFALANT RUFFLET BRAVIARY VULLABY MANDIBUZZ HEATMOR DURANT DEINO ZWEILOUS HYDREIGON LARVESTA VOLCARONA COBALION TERRAKION VIRIZION TORNADUS THUNDURUS RESHIRAM ZEKROM LANDORUS KYUREM KELDEO MELOETTA GENESECT CHESPIN QUILLADIN CHESNAUGHT FENNEKIN BRAIXEN DELPHOX FROAKIE FROGADIER GRENINJA BUNNELBY DIGGERSBY FLETCHLING FLETCHINDER TALONFLAME SCATTERBUG SPEWPA VIVILLON LITLEO PYROAR FLABEBE FLOETTE FLORGES SKIDDO GOGOAT PANCHAM PANGORO FURFROU ESPURR MEOWSTIC HONEDGE DOUBLADE AEGISLASH SPRITZEE AROMATISSE SWIRLIX SLURPUFF INKAY MALAMAR BINACLE BARBARACLE SKRELP DRAGALGE CLAUNCHER CLAWITZER HELIOPTILE HELIOLISK TYRUNT TYRANTRUM AMAURA AURORUS SYLVEON HAWLUCHA DEDENNE CARBINK GOOMY SLIGGOO GOODRA KLEFKI PHANTUMP TREVENANT PUMPKABOO GOURGEIST BERGMITE AVALUGG NOIBAT NOIVERN XERNEAS YVELTAL ZYGARDE DIANCIE HOOPA VOLCANION ROWLET DARTRIX DECIDUEYE LITTEN TORRACAT INCINEROAR POPPLIO BRIONNE PRIMARINA PIKIPEK TRUMBEAK TOUCANNON YUNGOOS GUMSHOOS GRUBBIN CHARJABUG VIKAVOLT CRABRAWLER CRABOMINABLE ORICORIO CUTIEFLY RIBOMBEE ROCKRUFF LYCANROC WISHIWASHI MAREANIE TOXAPEX MUDBRAY MUDSDALE DEWPIDER ARAQUANID FOMANTIS LURANTIS MORELULL SHIINOTIC SALANDIT SALAZZLE STUFFUL BEWEAR BOUNSWEET STEENEE TSAREENA COMFEY ORANGURU PASSIMIAN WIMPOD GOLISOPOD SANDYGAST PALOSSAND PYUKUMUKU *TYPENULL SILVALLY MINIOR KOMALA TURTONATOR TOGEDEMARU MIMIKYU BRUXISH DRAMPA DHELMISE *JANGMOO *HAKAMOO *KOMMOO *TAPUKOKO *TAPULELE *TAPUBULU *TAPUFINI COSMOG COSMOEM SOLGALEO LUNALA NIHILEGO BUZZWOLE PHEROMOSA XURKITREE CELESTEELA KARTANA GUZZLORD NECROZMA MAGEARNA MARSHADOW POIPOLE NAGANADEL STAKATAKA BLACEPHALON ZERAORA MELTAN MELMETAL GROOKEY THWACKEY RILLABOOM SCORBUNNY RABOOT CINDERACE SOBBLE DRIZZILE INTELEON SKWOVET GREEDENT ROOKIDEE CORVISQUIRE CORVIKNIGHT BLIPBUG DOTTLER ORBEETLE NICKIT THIEVUL GOSSIFLEUR ELDEGOSS WOOLOO DUBWOOL CHEWTLE DREDNAW YAMPER BOLTUND ROLYCOLY CARKOL COALOSSAL APPLIN FLAPPLE APPLETUN SILICOBRA SANDACONDA CRAMORANT ARROKUDA BARRASKEWDA TOXEL TOXTRICITY SIZZLIPEDE CENTISKORCH CLOBBOPUS GRAPPLOCT SINISTEA POLTEAGEIST HATENNA HATTREM HATTERENE IMPIDIMP MORGREM GRIMMSNARL OBSTAGOON PERRSERKER CURSOLA *SIRFETCHD *MRRIME RUNERIGUS MILCERY ALCREMIE FALINKS PINCURCHIN SNOM FROSMOTH STONJOURNER EISCUE INDEEDEE MORPEKO CUFANT COPPERAJAH DRACOZOLT ARCTOZOLT DRACOVISH ARCTOVISH DURALUDON DREEPY DRAKLOAK DRAGAPULT ZACIAN ZAMAZENTA ETERNATUS KUBFU URSHIFU ZARUDE REGIELEKI REGIDRAGO GLASTRIER SPECTRIER CALYREX WYRDEER KLEAVOR URSALUNA BASCULEGION SNEASLER OVERQWIL ENAMORUS SPRIGATITO FLORAGATO MEOWSCARADA FUECOCO CROCALOR SKELEDIRGE QUAXLY QUAXWELL QUAQUAVAL LECHONK OINKOLOGNE TAROUNTULA SPIDOPS NYMBLE LOKIX PAWMI PAWMO PAWMOT TANDEMAUS MAUSHOLD FIDOUGH DACHSBUN SMOLIV DOLLIV ARBOLIVA SQUAWKABILLY NACLI NACLSTACK GARGANACL CHARCADET ARMAROUGE CERULEDGE TADBULB BELLIBOLT WATTREL KILOWATTREL MASCHIFF MABOSSTIFF SHROODLE GRAFAIAI BRAMBLIN BRAMBLEGHAST TOEDSCOOL TOEDSCRUEL KLAWF CAPSAKID SCOVILLAIN RELLOR RABSCA FLITTLE ESPATHRA TINKATINK TINKATUFF TINKATON WIGLETT WUGTRIO BOMBIRDIER FINIZEN PALAFIN VAROOM REVAVROOM CYCLIZAR ORTHWORM GLIMMET GLIMMORA GREAVARD HOUNDSTONE FLAMIGO CETODDLE CETITAN VELUZA DONDOZO TATSUGIRI ANNIHILAPE CLODSIRE FARIGIRAF DUDUNSPARCE KINGAMBIT *GREATTUSK *SCREAMTAIL *BRUTEBONNET *FLUTTERMANE *SLITHERWING *SANDYSHOCKS *IRONTREADS *IRONBUNDLE *IRONHANDS *IRONJUGULIS *IRONMOTH *IRONTHORNS FRIGIBAX ARCTIBAX BAXCALIBUR GIMMIGHOUL GHOLDENGO *WOCHIEN *CHIENPAO *TINGLU *CHIYU *ROARINGMOON *IRONVALIANT KORAIDON MIRAIDON *WALKINGWAKE *IRONLEAVES DIPPLIN POLTCHAGEIST SINISTCHA OKIDOGI MUNKIDORI FEZANDIPITI OGERPON ARCHALUDON HYDRAPPLE *GOUGINGFIRE *RAGINGBOLT *IRONBOULDER *IRONCROWN TERAPAGOS PECHARUNT".split(" ");
+const MINL=5,MAXL=11,TRIES=6,SITE="https://squirdle-daily.vercel.app/";
+const REGIONS=[[151,"Kanto","I"],[251,"Johto","II"],[386,"Hoenn","III"],[493,"Sinnoh","IV"],[649,"Unova","V"],[721,"Kalos","VI"],[809,"Alola","VII"],[898,"Galar","VIII"],[905,"Hisui","VIII"],[1025,"Paldea","IX"]];
+const regionOf=id=>REGIONS.findIndex(r=>id<=r[0]);
+const NAME=id=>DEX[id-1].replace("*","");
 
-function score(g){var r=Array(LEN).fill("no"),a=ANS.split(""),i;for(i=0;i<LEN;i++)if(g[i]==a[i]){r[i]="ok";a[i]=null}
-  for(i=0;i<LEN;i++)if(r[i]!="ok"){var j=a.indexOf(g[i]);if(j>-1){r[i]="pr";a[j]=null}}return r}
+const VALID={},BUCKET={};   // VALID[len][name]=dex no. ; BUCKET[len]=[answer dex nos.]
+DEX.forEach((raw,i)=>{const id=i+1,n=raw.replace("*",""),L=n.length,v=VALID[L]||(VALID[L]={});
+  if(v[n])return;v[n]=id;
+  if(raw[0]!=="*"&&L>=MINL&&L<=MAXL)(BUCKET[L]||(BUCKET[L]=[])).push(id)});
 
-/* ---------- layout: tiles fit both width and height of the stage ---------- */
-function fit(){var st=$("stage"),w=st.clientWidth-4,h=st.clientHeight-8,gap=Math.max(4,Math.min(8,Math.round(Math.min(w,h)/70)));
-  var t=Math.floor(Math.min((w-(LEN-1)*gap)/LEN,(h-(MAX-1)*gap)/MAX,72));
-  var r=document.documentElement.style;r.setProperty("--tile",Math.max(22,t)+"px");r.setProperty("--gap",gap+"px")}
+/* ---------- Randomizer ----------
+   1. Word length: weighted round-robin. Each length earns credit every round
+      (weight = sqrt(names of that length), capped so a small group is not used up
+      within a year); the richest length wins, with random jitter so the order is
+      not predictable, and never the same length twice in a row.
+   2. Pokémon: every length has its own shuffled deck, so nobody repeats until all
+      names of that length were used. Names from the end of one deck go to the back
+      half of the next, and a deck skips ahead to avoid the previous region.
+   Daily replays the same seeded rounds from day 1, so everyone gets the same answer. */
+const LENS=Object.keys(BUCKET).map(Number),WEIGHT={};let WSUM=0;
+LENS.forEach(L=>{const n=BUCKET[L].length;WEIGHT[L]=Math.min(Math.sqrt(n),n/4.5);WSUM+=WEIGHT[L]});
+const JITTER=.35;
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffled(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newDeck(all,prev,r){if(!prev)return shuffled(all,r);
+  const tail=new Set(prev.slice(-Math.floor(all.length/3))),d=shuffled(all.filter(id=>!tail.has(id)),r);
+  for(const id of shuffled([...tail],r))d.splice(Math.ceil(d.length/2)+Math.floor(r()*(d.length/2+1)),0,id);return d}
+const newState=()=>({credit:{},pos:{},deck:{},last:0,lastR:-1});
+function draw(S,r,avoid){let best=0,top=-Infinity;
+  for(const L of LENS){S.credit[L]=(S.credit[L]||0)+WEIGHT[L];if(L===S.last)continue;
+    const sc=S.credit[L]+r()*WSUM*JITTER;if(sc>top){top=sc;best=L}}
+  S.credit[best]-=WSUM;
+  let d=S.deck[best],p=S.pos[best]||0;
+  if(!d||p>=d.length){d=S.deck[best]=newDeck(BUCKET[best],d,r);p=0}
+  const ok=id=>regionOf(id)!==S.lastR&&id!==avoid;
+  if(!ok(d[p]))for(let j=p+1;j<d.length;j++)if(ok(d[j])){[d[p],d[j]]=[d[j],d[p]];break}
+  if(d[p]===avoid){if(p+1<d.length)[d[p],d[p+1]]=[d[p+1],d[p]];else{d=S.deck[best]=newDeck(BUCKET[best],d,r);p=0}}
+  const id=d[p];S.pos[best]=p+1;S.last=best;S.lastR=regionOf(id);return id}
+
+const EPOCH=Date.UTC(2026,11,1);   // puzzle #1
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dayIndex=d=>Math.max(0,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5));
+let dCache=[-1,0];
+function dailyId(n){if(dCache[0]===n)return dCache[1];const S=newState(),r=rng(hash("squirdle-daily-v2"));let id=0;
+  for(let i=0;i<=n;i++)id=draw(S,r);dCache=[n,id];return id}
+
+/* ---------- state ---------- */
+const ld=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const $=id=>document.getElementById(id),board=$("board"),kb=$("kb");
+const cap=s=>s.charAt(0)+s.slice(1).toLowerCase();
+let mode=ld("squirdle-mode","daily")==="unlimited"?"unlimited":"daily";
+let G,DAY,NO,cur="",anim=-1,busy=false;
+
+function unlimitedGame(next){const U=ld("squirdle-unlimited",{}),g=U.game;
+  if(!next&&g&&g.id>=1&&g.id<=DEX.length&&Array.isArray(g.g))return g;
+  const S=U.s&&U.s.credit?U.s:newState(),id=draw(S,Math.random,dailyId(NO-1));
+  const game={id,g:[],done:false,won:false,hint:false};sv("squirdle-unlimited",{s:S,game});return game}
+function save(){const g={id:G.id,g:G.g,done:G.done,won:G.won,hint:G.hint};
+  if(mode==="daily")sv("squirdle-"+DAY,Object.assign({a:G.ans},g));
+  else{const U=ld("squirdle-unlimited",{});U.game=g;sv("squirdle-unlimited",U)}}
+
+function start(next){cur="";anim=-1;busy=false;closeSheets();
+  const now=new Date();DAY=ymd(now);NO=dayIndex(now)+1;
+  if(mode==="daily"){const id=dailyId(NO-1),s=ld("squirdle-"+DAY,null);
+    G=s&&s.a===NAME(id)?{id,g:s.g||[],done:!!s.done,won:!!s.won,hint:!!(s.hint||s.h)}:{id,g:[],done:false,won:false,hint:false}}
+  else G=unlimitedGame(next);
+  G.ans=NAME(G.id);G.len=G.ans.length;
+  document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
+  buildBoard();render();renderInfo();if(G.done)finish(false)}
+
+function score(g){const r=Array(G.len).fill("no"),a=G.ans.split("");
+  for(let i=0;i<G.len;i++)if(g[i]===a[i]){r[i]="ok";a[i]=null}
+  for(let i=0;i<G.len;i++)if(r[i]!=="ok"){const j=a.indexOf(g[i]);if(j>-1){r[i]="pr";a[j]=null}}return r}
+
+/* ---------- board ---------- */
+function fit(){if(!G)return;const st=$("stage"),w=st.clientWidth-4,h=st.clientHeight-8;
+  let t=Math.min(w/G.len,h/TRIES,78);const gap=Math.max(3,Math.min(8,Math.round(t*.1)));
+  t=Math.floor(Math.min((w-(G.len-1)*gap)/G.len,(h-(TRIES-1)*gap)/TRIES,72));
+  const s=document.documentElement.style;s.setProperty("--tile",Math.max(20,t)+"px");s.setProperty("--gap",gap+"px")}
 if(window.ResizeObserver)new ResizeObserver(fit).observe($("stage"));
-window.addEventListener("resize",fit);if(window.visualViewport)visualViewport.addEventListener("resize",fit);
-
+addEventListener("resize",fit);
 function buildBoard(){board.innerHTML="";
-  for(var r=0;r<MAX;r++){var row=document.createElement("div");row.className="row";
-    for(var c=0;c<LEN;c++){var t=document.createElement("div");t.className="t";row.appendChild(t)}board.appendChild(row)}
-  $("len").textContent=LEN+" letters";fit()}
+  for(let r=0;r<TRIES;r++){const row=document.createElement("div");row.className="row";
+    for(let c=0;c<G.len;c++){const t=document.createElement("div");t.className="t";row.appendChild(t)}board.appendChild(row)}fit()}
+function render(){const rows=board.children;
+  for(let r=0;r<TRIES;r++){const tiles=rows[r].children,g=G.g[r],s=g?score(g):null;
+    for(let c=0;c<G.len;c++){const t=tiles[c],ch=g?g[c]:(r===G.g.length&&!G.done?cur[c]:"");t.className="t";t.style.animationDelay="";t.textContent=ch||"";
+      if(s){t.classList.add(s[c]);if(r===anim){t.classList.add("rv");t.style.animationDelay=c*.12+"s"}}
+      else if(ch){t.classList.add("f");if(r===G.g.length&&c===cur.length-1)t.classList.add("pop")}}}
+  const st={},o={no:1,pr:2,ok:3};
+  G.g.forEach(g=>{const s=score(g);[...g].forEach((ch,i)=>{if(!st[ch]||o[s[i]]>o[st[ch]])st[ch]=s[i]})});
+  kb.querySelectorAll(".k").forEach(b=>{b.classList.remove("ok","pr","no");if(st[b.dataset.k])b.classList.add(st[b.dataset.k])})}
 
-var BK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m17 9-5 6m0-6 5 6"/></svg>';
-[["QWERTYUIOP"],["ASDFGHJKL","mid"],["ENTER","ZXCVBNM","DEL"]].forEach(function(spec){var kr=document.createElement("div");kr.className="kr "+(spec[1]=="mid"?"mid":"");
-  var keys=spec.length==3?["ENTER"].concat(spec[1].split(""),["DEL"]):spec[0].split("");
-  keys.forEach(function(k){var b=document.createElement("button");b.className="k"+(k.length>1?" w":"");b.dataset.k=k;b.type="button";
-    if(k=="DEL"){b.innerHTML=BK;b.setAttribute("aria-label","Delete")}else b.textContent=k;
-    // pointerdown = instant response on phones (no 300ms / no double-tap zoom)
-    b.addEventListener("pointerdown",function(e){e.preventDefault();b.classList.add("down");press(k)});
-    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,function(){b.classList.remove("down")})});
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const regionText=id=>{const R=REGIONS[regionOf(id)];return R[1]+" · Gen "+R[2]};
+function renderInfo(){$("len").textContent=G.len+" letters";const h=$("hint"),on=G.hint||G.done;
+  h.classList.toggle("on",on);h.disabled=on;h.innerHTML=PIN+"<span>"+(on?regionText(G.id):"Region hint")+"</span>";
+  h.setAttribute("aria-label",on?"Region: "+regionText(G.id):"Show region hint")}
+$("hint").addEventListener("click",()=>{if(G.hint||G.done)return;G.hint=true;save();renderInfo()});
+
+/* ---------- keyboard ---------- */
+const BK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m17 9-5 6m0-6 5 6"/></svg>';
+[["QWERTYUIOP"],["ASDFGHJKL","mid"],["ZXCVBNM","end"]].forEach(([letters,kind])=>{const kr=document.createElement("div");kr.className="kr "+(kind||"");
+  const keys=kind==="end"?["ENTER",...letters,"DEL"]:[...letters];
+  keys.forEach(k=>{const b=document.createElement("button");b.className="k"+(k.length>1?" w":"");b.dataset.k=k;b.type="button";
+    if(k==="DEL"){b.innerHTML=BK;b.setAttribute("aria-label","Delete")}else b.textContent=k;
+    b.addEventListener("pointerdown",e=>{e.preventDefault();b.classList.add("down");press(k)});   // instant on phones
+    ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>b.classList.remove("down")));
+    b.addEventListener("click",e=>{if(!e.detail)press(k)});   // keyboard/assistive activation
     kr.appendChild(b)});kb.appendChild(kr)});
 
-var tT;function toast(t,ms){toastEl.textContent=t;toastEl.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){toastEl.classList.remove("on")},ms||1600)}
+let tT;function toast(t,ms){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>el.classList.remove("on"),ms||1600)}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function shake(){buzz(60);const r=board.children[G.g.length];if(!r)return;r.classList.remove("shake");void r.offsetWidth;r.classList.add("shake")}
+function near(w){const list=Object.keys(VALID[G.len]||{});let best=null,bd=3;
+  for(const n of list){let d=0;for(let j=0;j<G.len&&d<bd;j++)if(n[j]!==w[j])d++;if(d<bd){bd=d;best=n}}return best}
 
-function render(){var rows=board.children;for(var r=0;r<MAX;r++){var tiles=rows[r].children,g=guesses[r],s=g?score(g):null;
-  for(var c=0;c<LEN;c++){var t=tiles[c];t.className="t";t.style.animationDelay="";var ch=g?g[c]:(r==guesses.length&&!done?cur[c]:"");t.textContent=ch||"";
-    if(s){t.classList.add(s[c]);if(r==anim){t.classList.add("rv");t.style.animationDelay=(c*0.14)+"s"}}
-    else if(ch){t.classList.add("f");if(r==guesses.length&&c==cur.length-1)t.classList.add("pop")}}}
-  var st={},o={no:1,pr:2,ok:3};guesses.forEach(function(g){var s=score(g);g.split("").forEach(function(ch,i){if(!st[ch]||o[s[i]]>o[st[ch]])st[ch]=s[i]})});
-  kb.querySelectorAll(".k").forEach(function(b){b.classList.remove("ok","pr","no");if(st[b.dataset.k])b.classList.add(st[b.dataset.k])})}
-
-/* closest valid names, to help after a typo */
-function near(w){var best=[],list=BY[LEN];for(var i=0;i<list.length;i++){var n=list[i].n,d=0;for(var j=0;j<LEN;j++)if(n[j]!=w[j])d++;if(d<=2)best.push([d,n])}
-  best.sort(function(a,b){return a[0]-b[0]});return best.slice(0,1).map(function(x){return x[1]})}
-
-function press(k){if(done||busy||anyOpen())return;
-  if(k=="DEL"||k=="Backspace"){cur=cur.slice(0,-1)}
-  else if(k=="ENTER"||k=="Enter"){
-    if(cur.length<LEN){toast("Not enough letters");shake();return}
-    if(!VALID[LEN][cur]){var n=near(cur);toast(n.length?"Not a Pokémon. "+n[0].charAt(0)+n[0].slice(1).toLowerCase()+"?":"Not a Pokémon");shake();return}
-    if(guesses.indexOf(cur)>-1){toast("Already tried "+cur.charAt(0)+cur.slice(1).toLowerCase());shake();return}
-    guesses.push(cur);anim=guesses.length-1;cur="";
-    if(guesses[guesses.length-1]==ANS){done=won=true}else if(guesses.length>=MAX){done=true}
-    if(mode=="daily")sv(KEY,{g:guesses,done:done,won:won,a:ANS});
-    busy=true;render();setTimeout(function(){busy=false;if(done)finish(true)},LEN*140+520);return}
-  else if(/^[A-Za-z]$/.test(k)&&cur.length<LEN){cur+=k.toUpperCase()}
+function press(k){if(G.done||busy||anyOpen())return;
+  if(k==="DEL"||k==="Backspace")cur=cur.slice(0,-1);
+  else if(k==="ENTER"||k==="Enter"){
+    if(cur.length<G.len){toast("Not enough letters");shake();return}
+    if(!VALID[G.len][cur]){const n=near(cur);toast(n?"Not a Pokémon. "+cap(n)+"?":"Not a Pokémon");shake();return}
+    if(G.g.includes(cur)){toast("Already tried "+cap(cur));shake();return}
+    G.g.push(cur);anim=G.g.length-1;cur="";
+    if(G.g[anim]===G.ans)G.done=G.won=true;else if(G.g.length>=TRIES)G.done=true;
+    save();busy=true;render();
+    setTimeout(()=>{busy=false;if(G.done){renderInfo();finish(true)}},G.len*120+520);return}
+  else if(/^[A-Za-z]$/.test(k)&&cur.length<G.len)cur+=k.toUpperCase();
+  else return;
   render()}
-function shake(){buzz(60);var r=board.children[guesses.length];if(!r)return;r.classList.remove("shake");void r.offsetWidth;r.classList.add("shake")}
 
-function stats(){return ld("nintendle-stats",{p:0,w:0,s:0,m:0,last:"",dist:[0,0,0,0,0,0]})}
-function cap(s){return s.charAt(0)+s.slice(1).toLowerCase()}
+/* ---------- results ---------- */
+const stats=()=>Object.assign({p:0,w:0,s:0,m:0,last:"",dist:[0,0,0,0,0,0]},ld("nintendle-stats",{}));
+function statsHTML(S,mine){const most=Math.max(1,...S.dist);
+  return "<div class='stats'><div><b>"+S.p+"</b><span>Played</span></div><div><b>"+(S.p?Math.round(S.w/S.p*100):0)+"%</b><span>Won</span></div><div><b>"+S.s+"</b><span>Streak</span></div><div><b>"+S.m+"</b><span>Best streak</span></div></div>"+
+    "<div class='dist' aria-label='Guess distribution'>"+S.dist.map((v,i)=>"<span>"+(i+1)+"</span><i class='"+(mine===i+1?"me":"")+"' style='width:"+Math.max(8,v/most*100)+"%'>"+v+"</i>").join("")+"</div>"}
+const ART="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/";
+const sprite=id=>"<img class='spr' alt='"+cap(G.ans)+"' data-id='"+id+"' src='"+ART+"other/official-artwork/"+id+".png' onerror='sprErr(this)'>";
+function sprErr(img){const n=+(img.dataset.n||0);img.dataset.n=n+1;   // artwork -> pixel sprite -> app icon
+  if(n===0)img.src=ART+img.dataset.id+".png";else if(n===1)img.src="assets/icon.png";else img.onerror=null}
 function finish(first){
-  if(won&&first)celebrate();else if(!won&&first)buzz([40,60,40]);
-  var head="<div class='grab'></div><img class='spr' src='"+sprite(ID)+"' onerror=\"this.onerror=null;this.src='"+spriteSmall(ID)+"'\" alt='"+cap(ANS)+"'>"+
-    "<h2>"+(won?cap(ANS)+"!":"It was "+cap(ANS))+"</h2><div class='dex'>NO. "+String(ID).padStart(3,"0")+(won?" · SOLVED IN "+guesses.length+"/"+MAX:"")+"</div>";
-  var e=$("end");
-  if(mode=="unlimited"){e.innerHTML=head+"<p></p><button class='btn' id='nx'>Next Pokémon</button><button class='btn alt' data-close>Close</button>";open("endS");$("nx").onclick=function(){close();start()};return}
-  var S=stats();if(!S.dist)S.dist=[0,0,0,0,0,0];
-  if(first&&S.last!=DAY){var y=new Date(today);y.setDate(y.getDate()-1);S.p++;
-    if(won){S.w++;S.s=(S.last==ymd(y))?S.s+1:1;S.m=Math.max(S.m,S.s);S.dist[guesses.length-1]++}else S.s=0;
+  if(first&&G.won)celebrate();else if(first)buzz([40,60,40]);
+  const e=$("end"),nm=cap(G.ans);
+  let h="<div class='grab'></div>"+sprite(G.id)+"<h2>"+(G.won?nm+"!":"It was "+nm)+"</h2><div class='meta'>No. "+String(G.id).padStart(3,"0")+" · "+regionText(G.id)+"</div>"+
+    "<p>"+(G.won?"Solved in "+G.g.length+"/"+TRIES+(G.hint?" with the region hint":""):"Better luck with the next one")+"</p>";
+  if(mode==="unlimited"){e.innerHTML=h+"<button class='btn' type='button' id='nx'>Next Pokémon</button><button class='btn alt' type='button' id='sh'>Share</button>";
+    openSheet("endS");$("nx").onclick=()=>start(true);$("sh").onclick=share;return}
+  const S=stats();
+  if(first&&S.last!==DAY){const y=new Date();y.setDate(y.getDate()-1);S.p++;
+    if(G.won){S.w++;S.s=S.last===ymd(y)?S.s+1:1;S.m=Math.max(S.m,S.s);S.dist[G.g.length-1]++}else S.s=0;
     S.last=DAY;sv("nintendle-stats",S)}
-  e.innerHTML=head+statsHTML(S)+"<button class='btn' id='sh'>Share result</button><button class='btn alt' data-close>Close</button><small>A new Pokémon surfaces every day</small>";
-  open("endS");$("sh").onclick=share}
-function statsHTML(S){return "<div class='stats'><div><b>"+S.p+"</b><span>Played</span></div><div><b>"+(S.p?Math.round(S.w/S.p*100):0)+"%</b><span>Win</span></div><div><b>"+S.s+"</b><span>Streak</span></div><div><b>"+S.m+"</b><span>Best</span></div></div>"}
-function share(){var sq=guesses.map(function(g){return score(g).map(function(x){return x=="ok"?"🟦":x=="pr"?"🟧":"⬛"}).join("")}).join("\n");
-  var txt="Squirdle "+DAY+" ("+LEN+" letters) "+(won?guesses.length:"X")+"/"+MAX+"\n"+sq;
-  if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({text:txt}).catch(function(){});return}
-  try{navigator.clipboard.writeText(txt).then(function(){toast("Copied to clipboard")},function(){toast("Copy not available")})}catch(x){toast("Copy not available")}}
-function celebrate(){buzz([30,40,30]);var tt=board.children[guesses.length-1].children;for(var i=0;i<tt.length;i++){(function(t,i){t.style.animationDelay=(i*.08)+"s";t.classList.remove("rv");void t.offsetWidth;t.classList.add("bounce")})(tt[i],i)}
+  e.innerHTML=h+statsHTML(S,G.won?G.g.length:0)+"<button class='btn' type='button' id='sh'>Share result</button><button class='btn alt' type='button' data-close>Close</button><small>Next Pokémon in <span id='cd'></span></small>";
+  openSheet("endS");$("sh").onclick=share;countdown()}
+let cdT;function countdown(){clearInterval(cdT);const tick=()=>{const el=$("cd");if(!el||!$("endS").classList.contains("on")){clearInterval(cdT);return}
+  const n=new Date();if(ymd(n)!==DAY){clearInterval(cdT);start();return}
+  const t=Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/1000);
+  el.textContent=[t/3600,t/60%60,t%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":")};tick();cdT=setInterval(tick,1000)}
+function shareText(){const grid=G.g.map(g=>score(g).map(x=>x==="ok"?"🟦":x==="pr"?"🟧":"⬛").join("")).join("\n");
+  const url=/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,""):SITE;
+  return (mode==="daily"?"Squirdle #"+NO:"Squirdle Unlimited")+" "+(G.won?G.g.length:"X")+"/"+TRIES+" ("+G.len+" letters"+(G.hint?", region hint":"")+")\n"+grid+"\n"+url}
+function share(){const txt=shareText();
+  if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({text:txt}).catch(()=>{});return}
+  try{navigator.clipboard.writeText(txt).then(()=>toast("Copied to clipboard"),()=>toast("Copy not available"))}catch(x){toast("Copy not available")}}
+function celebrate(){buzz([30,40,30]);const tt=board.children[G.g.length-1].children;
+  [...tt].forEach((t,i)=>{t.style.animationDelay=i*.08+"s";t.classList.remove("rv");void t.offsetWidth;t.classList.add("bounce")});
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  for(var b=0;b<26;b++){var d=document.createElement("div"),s=8+Math.random()*26;d.className="bub";d.style.width=d.style.height=s+"px";d.style.left=(Math.random()*100)+"vw";
-    d.style.setProperty("--dx",(Math.random()*80-40)+"px");d.style.animationDuration=(2.4+Math.random()*2.2)+"s";d.style.animationDelay=(Math.random()*.8)+"s";document.body.appendChild(d);setTimeout(d.remove.bind(d),5600)}}
+  for(let b=0;b<24;b++){const d=document.createElement("div"),s=8+Math.random()*26;d.className="bub";d.style.width=d.style.height=s+"px";d.style.left=Math.random()*100+"vw";
+    d.style.setProperty("--dx",Math.random()*80-40+"px");d.style.animationDuration=2.4+Math.random()*2.2+"s";d.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),5600)}}
 
-/* sheets */
-function anyOpen(){return !!document.querySelector(".scrim.on")}
-function open(id){$(id).classList.add("on")}
-function close(){document.querySelectorAll(".scrim.on").forEach(function(s){s.classList.remove("on")})}
-document.addEventListener("click",function(e){if(e.target.classList.contains("scrim")||e.target.hasAttribute("data-close"))close()});
-$("hb").onclick=function(){open("helpS")};
-$("sb").onclick=function(){if(done){finish(false);return}var S=stats();$("end").innerHTML="<div class='grab'></div><h2>Your tidepool</h2>"+statsHTML(S)+"<button class='btn alt' data-close>Close</button>";open("endS")};
+/* ---------- sheets & input ---------- */
+const anyOpen=()=>!!document.querySelector(".scrim.on");
+let viaKeys=false;addEventListener("keydown",()=>viaKeys=true,true);addEventListener("pointerdown",()=>viaKeys=false,true);
+function openSheet(id){$(id).classList.add("on");const b=$(id).querySelector("button");if(b&&viaKeys)b.focus({preventScroll:true})}
+function closeSheets(){document.querySelectorAll(".scrim.on").forEach(s=>s.classList.remove("on"));clearInterval(cdT)}
+document.addEventListener("click",e=>{const btn=e.target.closest("button");if(btn&&e.detail)btn.blur();   // mouse/touch clicks don't keep focus, so Enter still submits
+  if(e.target.classList.contains("scrim")||e.target.hasAttribute("data-close"))closeSheets()});
+$("hb").onclick=()=>openSheet("helpS");
+$("sb").onclick=()=>{if(G.done&&mode==="daily"){finish(false);return}
+  $("end").innerHTML="<div class='grab'></div><h2>Your daily stats</h2>"+statsHTML(stats(),0)+"<button class='btn alt' type='button' data-close>Close</button>";openSheet("endS")};
+$("mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.m===mode)return;
+  mode=b.dataset.m;sv("squirdle-mode",mode);start()});
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="Escape"){closeSheets();return}if(anyOpen())return;
+  const a=document.activeElement;if(e.key==="Enter"&&a&&a.tagName==="BUTTON"&&!a.classList.contains("k"))return;
+  const b=kb.querySelector('[data-k="'+(e.key==="Backspace"?"DEL":e.key==="Enter"?"ENTER":e.key.toUpperCase())+'"]');
+  if(b){b.classList.add("down");setTimeout(()=>b.classList.remove("down"),90)}
+  if(e.key==="Enter")e.preventDefault();press(e.key)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&mode==="daily"&&ymd(new Date())!==DAY)start()});
 
-function setMode(){document.querySelectorAll("#mode button").forEach(function(b){b.classList.toggle("on",b.dataset.m==mode)})}
-function start(){cur="";anim=-1;busy=false;close();var p;
-  if(mode=="daily"){LEN=LENS[hash("l"+DAY)%LENS.length];p=BY[LEN][hash("w"+DAY)%BY[LEN].length];var s=ld(KEY,null);
-    if(s&&s.a&&s.a!=p.n)s=null;guesses=s?s.g:[];done=s?s.done:false;won=s?s.won:false}
-  else{LEN=LENS[Math.floor(Math.random()*LENS.length)];var pool=BY[LEN];do{p=pool[Math.floor(Math.random()*pool.length)]}while(p.n==lastAns&&pool.length>1);lastAns=p.n;guesses=[];done=won=false}
-  ANS=p.n;ID=p.id;buildBoard();render();if(done)finish(false)}
-$("mode").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;b.blur();if(b.dataset.m==mode)return;mode=b.dataset.m;sv("squirdle-mode",mode);setMode();start()});
-document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key=="Escape"){close();return}if(anyOpen())return;
-  var b=kb.querySelector('[data-k="'+(e.key=="Backspace"?"DEL":e.key=="Enter"?"ENTER":e.key.toUpperCase())+'"]');if(b){b.classList.add("down");setTimeout(function(){b.classList.remove("down")},90)}
-  if(e.key=="Enter")e.preventDefault();press(e.key)});
-setMode();start();if(!ld("squirdle-seen-help",0)){sv("squirdle-seen-help",1);open("helpS")}
+/* forget finished daily boards from other days */
+try{Object.keys(localStorage).forEach(k=>{if(/^squirdle-\d{4}-\d\d-\d\d$/.test(k)&&k!=="squirdle-"+ymd(new Date()))localStorage.removeItem(k)})}catch(e){}
+start();
+if(!ld("squirdle-seen-help",0)){sv("squirdle-seen-help",1);openSheet("helpS")}
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
