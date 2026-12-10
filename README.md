@@ -1,155 +1,134 @@
 <div align="center">
 
-<img src="assets/icon.png" width="128" alt="Squirdle app icon">
+<a href="https://squirdle-daily.vercel.app/"><img src="assets/social-preview.png" alt="Squirdle: guess the hidden Pokémon in six tries" width="100%"></a>
 
-<img src="assets/banner.svg" alt="Squirdle banner" width="100%">
+### The daily Pokémon Wordle. Every answer is a Pokémon, from Kanto to Paldea.
 
-<br>
+<a href="https://squirdle-daily.vercel.app/"><img src="https://img.shields.io/badge/▶_Play_now-squirdle--daily.vercel.app-35d0e0?style=for-the-badge&labelColor=06212b" alt="Play now"></a>
 
-**A Wordle-inspired guessing game where every answer is a Pokémon name.**
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![No dependencies](https://img.shields.io/badge/dependencies-none-2f80ed?style=for-the-badge)
-![License](https://img.shields.io/badge/use-educational-f2994a?style=for-the-badge)
-
-[Play Online](#-live-demo) · [Features](#-features) · [How to Play](#-how-to-play) · [Run Locally](#-running-locally)
+![1025 Pokémon](https://img.shields.io/badge/Pokédex-1025_Pokémon-f4b34c?style=flat-square&labelColor=0b3442)
+![Gen I to IX](https://img.shields.io/badge/regions-Kanto_→_Paldea-35d0e0?style=flat-square&labelColor=0b3442)
+![Free](https://img.shields.io/badge/free-no_ads,_no_account-8fb7c2?style=flat-square&labelColor=0b3442)
+![Installable](https://img.shields.io/badge/PWA-installable_·_offline-8fb7c2?style=flat-square&labelColor=0b3442)
+![Vanilla JS](https://img.shields.io/badge/vanilla_JS-zero_dependencies-8fb7c2?style=flat-square&labelColor=0b3442)
 
 </div>
 
 ---
 
-## 📖 About
+<img src="assets/demo.gif" alt="A game of Squirdle: two guesses, the region hint, then Squirtle solved in three" width="280" align="right">
 
-**Squirdle** is a browser-based word game inspired by Wordle. Players get **six attempts** to identify a hidden **five-letter Pokémon name**, guided by color-coded feedback after each guess.
+**Squirdle** is a Wordle-style guessing game for Pokémon fans. A Pokémon is hidden behind a row of tiles. You get six guesses, every guess has to be a real Pokémon name, and the tiles tell you which letters are right.
 
-It is built entirely with **HTML, CSS and vanilla JavaScript**, with no frameworks, no build step and no backend. Open the file and play.
+- 📅 **Daily puzzle**: the same Pokémon for everyone, new at midnight. Keep your streak alive.
+- ♾️ **Unlimited mode**: play as many as you want, with no early repeats.
+- 📍 **Region hint**: stuck? Reveal where the Pokémon debuted, from Kanto (Gen I) to Paldea (Gen IX).
+- 🔤 **5 to 11 letters**: from Ditto to Fletchinder, the length changes every round.
+- 🟦 **Spoiler-free sharing**: post your grid in the group chat without giving the answer away.
+- 📊 **Stats**: games played, win rate, streaks and a guess distribution.
+- 📱 **Made for phones**: instant touch keys, fits any screen, add it to your home screen and play offline.
 
-> Based on [squirdle-project](#-credits).
+Open it, play it. No sign-up, no ads, nothing to install.
+
+<br clear="right">
+
+## 🎮 How to play
+
+Guess the hidden Pokémon in **6 tries**. Each guess must be a real Pokémon name with the same number of letters as the answer. After each guess the tiles change color:
+
+| Tile | Meaning |
+|:---:|---|
+| 🟦 **Aqua** | Right letter, right spot |
+| 🟧 **Shell** | The letter is in the name, but in another spot |
+| ⬛ **Rock** | The letter is not in the name |
+
+Typos are caught before they cost you a turn: type `charmandex` and Squirdle asks *"Not a Pokémon. Charmander?"*
+
+### Region hint
+
+Tap **Region hint** to see where the hidden Pokémon comes from. Using it is never a secret: your shared result says so.
+
+| Region | Gen | Dex | | Region | Gen | Dex |
+|---|:---:|---|---|---|:---:|---|
+| Kanto | I | #001–151 | | Kalos | VI | #650–721 |
+| Johto | II | #152–251 | | Alola | VII | #722–809 |
+| Hoenn | III | #252–386 | | Galar | VIII | #810–898 |
+| Sinnoh | IV | #387–493 | | Hisui | VIII | #899–905 |
+| Unova | V | #494–649 | | Paldea | IX | #906–1025 |
+
+### Share your result
+
+```text
+Squirdle #10 3/6 (8 letters, region hint)
+🟧⬛⬛⬛⬛🟧🟦🟦
+🟦⬛⬛⬛🟧🟧🟦🟦
+🟦🟦🟦🟦🟦🟦🟦🟦
+https://squirdle-daily.vercel.app/
+```
 
 ## 📸 Screenshots
 
 <div align="center">
 
-| Daily Mode | Mid-game Feedback | Statistics |
-|:---:|:---:|:---:|
-| <img src="assets/screenshot-daily.png" alt="Daily mode" width="260"> | <img src="assets/screenshot-gameplay.png" alt="Gameplay feedback" width="260"> | <img src="assets/screenshot-stats.png" alt="Statistics" width="260"> |
-
-| Mobile View | Share Result |
-|:---:|:---:|
-| <img src="assets/screenshot-mobile.png" alt="Mobile view" width="200"> | <img src="assets/screenshot-share.png" alt="Share result" width="200"> |
+| Daily puzzle | Result and stats | Unlimited | How to play |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/screenshots/daily.png" width="200" alt="Daily puzzle with the region hint revealed"> | <img src="assets/screenshots/result.png" width="200" alt="Result sheet with stats and guess distribution"> | <img src="assets/screenshots/unlimited.png" width="200" alt="Unlimited mode with a 10-letter Pokémon"> | <img src="assets/screenshots/how-to-play.png" width="200" alt="How to play sheet"> |
 
 </div>
 
-## 🌐 Live Demo
+## 🎲 How the Pokémon are picked
 
-Play here: **https://lipezwx.github.io/squirdle-daily/**
-<!-- Enable GitHub Pages (Settings → Pages → Deploy from branch → main) and make sure the entry file is named index.html, or update this link. -->
+A plain random pick feels unfair fast: the same name twice in a week, four 7-letter puzzles in a row, a run of Kanto. Squirdle uses a small scheduler instead (all of it lives in `index.html`):
 
-## ✨ Features
+1. **The pool.** All 1025 species from [PokeAPI](https://pokeapi.co/). Every name is accepted as a guess, but only plain one-word names of 5 to 11 letters can be the answer (966 Pokémon). *Mr. Mime*, *Ho-Oh* or *Iron Valiant* are never the answer.
+2. **The word length.** Each length earns credit every round, weighted by the square root of how many Pokémon have that length. The length with the most credit, plus a random nudge, is chosen, and never the same length two rounds in a row. Common lengths (6 to 9) show up most, short and long names still come regularly.
+3. **The Pokémon.** Each length has its own shuffled deck, so no Pokémon repeats until every name of that length was used. The last third of a deck moves to the back half of the next one, and a pick is skipped ahead if it comes from the same region as the previous answer.
+4. **Daily vs Unlimited.** Daily replays the scheduler from puzzle #1 with a fixed seed, so every player gets the same Pokémon without a server. Unlimited keeps its own scheduler in your browser and never deals you today's daily answer.
 
-- 📅 **Daily challenge mode**: one new puzzle every day
-- ♾️ **Unlimited mode**: random Pokémon names, play as much as you like
-- 🔤 **Pokémon-only guesses**: 6 to 9 letter names from Kanto to Galar; non-Pokémon words are rejected
-- 🌊 **Tidepool visual identity**: deep-water palette, shell-plate tiles, bubbles on a win
-- 🎨 **Color-coded guess feedback**
-- ⌨️ **On-screen keyboard** that tracks letter states
-- 📱 **Fully dynamic mobile layout**: the board resizes to fit any screen height, instant touch keys, safe-area aware, installable to the home screen
-- 📊 **Statistics and streak tracking**
-- 💾 **Automatic local progress saving**
-- 📋 **Result sharing** via clipboard
+Over a simulated 3,000 days this gives: the first 347 puzzles are all different, no Pokémon comes back within 155 days, no length twice in a row, and the lengths split roughly 9% / 17% / 21% / 20% / 17% / 11% / 4% from 5 to 11 letters.
 
-## 🎮 How to Play
-
-You have **six attempts** to guess the hidden Pokémon name. After each guess, every tile changes color:
-
-| Color | Meaning |
-|:---:|---|
-| 🟦 **Aqua** | The letter is in the name and in the **correct position** |
-| 🟧 **Shell** | The letter is in the name but in the **wrong position** |
-| ⬛ **Rock** | The letter is **not** in the name |
-
-Every guess must be a **real Pokémon name** of the right length. Random words are rejected, and near-misses get a suggestion (e.g. *"Not a Pokémon. Squirtle?"*).
-
-### Game Modes
-
-**📅 Daily Mode**
-- Generates a single puzzle each day
-- Saves your progress automatically
-- Tracks wins and streaks
-
-**♾️ Unlimited Mode**
-- Generates random Pokémon names
-- Lets you play continuously with no limits
-
-## 🚀 Running Locally
-
-Clone the repository:
+## 🚀 Run it locally
 
 ```bash
-git clone https://github.com/lipezwx/squirdle-daily.git
-cd squirdle-daily
-```
-
-Then open `index.html` in any modern browser.
-
-Or serve it locally:
-
-```bash
+git clone https://github.com/lipezwx/squirdle.git
+cd squirdle
 python -m http.server 8000
 ```
 
-and go to <http://localhost:8000>.
+Then open <http://localhost:8000>. Opening `index.html` straight from disk works too, minus offline mode.
 
-## 🧱 Tech Stack
+When new Pokémon come out, run `python tools/build_dex.py` and paste the line it prints into the `DEX` string in `index.html`.
 
-| Technology | Usage |
+## 🧱 Under the hood
+
+| | |
 |---|---|
-| HTML5 | Structure and UI |
-| CSS3 | Styling and responsive layout |
-| JavaScript (Vanilla) | Game logic, daily puzzle, stats |
-| Local Storage API | Progress and statistics persistence |
-| Google Fonts | Typography |
+| `index.html` | The whole game: layout, styles, Pokédex, scheduler, stats and sharing. No build step, no framework. |
+| `sw.js` | Offline support. The page is fetched fresh when you are online and served from cache when you are not. |
+| `manifest.webmanifest` | Lets you install Squirdle to your home screen. |
+| `tools/build_dex.py` | Rebuilds the Pokédex list from PokeAPI's open data. |
+| `assets/` | App icon in every size, social preview, screenshots. |
 
-## 🗂️ Project Structure
-
-The game lives in a single self-contained file:
-
-```text
-index.html
-├── User Interface
-├── Styling
-├── Pokémon Word Database
-├── Game Logic
-├── Daily Puzzle System
-├── Statistics Tracking
-└── Share Functionality
-```
-
-## 🎨 App Icon
-
-The icon lives at `assets/icon.png` (512×512 PNG). It is used for the README, the in-game logo, the browser favicon, the home-screen icon and `manifest.webmanifest`, so replacing that one file updates it everywhere.
-
-## 💾 Data Storage
-
-Game progress and statistics are saved in your browser through the **Local Storage API**. No server or external database is required, and nothing leaves your device.
+Progress, stats and your Unlimited deck are saved in your browser's local storage. Nothing leaves your device. Pokémon artwork is loaded from the [PokeAPI sprites](https://github.com/PokeAPI/sprites) repository.
 
 ## 🗺️ Roadmap
 
-- [ ] Expanded Pokémon database
-- [ ] Difficulty levels
-- [ ] Hint system
-- [ ] Pokédex integration
-- [ ] Theme customization
-- [ ] Global leaderboard
+- [x] Every Pokémon up to Gen IX
+- [x] Region hint
+- [x] Fair randomizer with no early repeats
+- [x] Offline play
+- [ ] Portuguese and Spanish translations
+- [ ] Pick a generation in Unlimited
+- [ ] Silhouette hint
 
-## 📄 License
+Ideas and bug reports are welcome in [Issues](https://github.com/lipezwx/squirdle/issues).
 
-This project is intended for **educational and personal use**.
-Pokémon and related intellectual property belong to Nintendo, Game Freak, and The Pokémon Company. This project is not affiliated with or endorsed by them.
+## 💙 Spread the word
 
-## 🙌 Credits
+If Squirdle made your morning, share your grid with friends or in your Pokémon Discord and ⭐ star this repo. Each shared result carries a link back to the game.
 
-Created by **Luiz Felipe Fernando**.
-Based on **squirdle-project**.
+## 📄 License and credits
+
+Made by **Luiz Felipe Fernando** ([@lipezwx](https://github.com/lipezwx)). Free for personal and educational use.
+
+Pokémon data and artwork via [PokeAPI](https://pokeapi.co/). The app icon is Squirtle's face from *Pokémon Shuffle*. Pokémon and all related names are trademarks of Nintendo, Game Freak and The Pokémon Company. Squirdle is a fan project and is not affiliated with or endorsed by them.
