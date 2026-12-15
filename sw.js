@@ -1,5 +1,5 @@
 // Offline support: the page is fetched fresh when online and served from cache when not.
-const CACHE = "squirdle-v2";
+const CACHE = "squirdle-v3";
 const CORE = ["./", "index.html", "manifest.webmanifest", "assets/icon.png", "assets/icon-192.png", "assets/favicon.png"];
 
 self.addEventListener("install", e => {
