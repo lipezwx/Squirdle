@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Squirdle – Daily Pokémon Wordle",
   "short_name": "Squirdle",
-  "description": "Guess the hidden Pokémon in six tries. Daily and unlimited modes, every Pokémon from Kanto to Paldea.",
+  "description": "Guess the hidden Pokémon in six tries. Daily and unlimited modes, every Pokémon from Kanto to Paldea, in English, Portuguese and Spanish.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Squirdle – Daily Pokémon Wordle</title>
-<meta name="description" content="Guess the hidden Pokémon in six tries. A new daily puzzle with every Pokémon from Kanto to Paldea, an unlimited mode and a region hint. Free, no ads, no sign-up.">
+<meta name="description" content="Guess the hidden Pokémon in six tries. A new daily puzzle with every Pokémon from Kanto to Paldea, an unlimited mode with a generation picker, region and silhouette hints. In English, Portuguese and Spanish. Free, no ads, no sign-up.">
 <meta name="theme-color" content="#06212b">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://squirdle-daily.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Squirdle">
 <meta property="og:title" content="Squirdle – Daily Pokémon Wordle">
-<meta property="og:description" content="Guess the hidden Pokémon in six tries. All 1025 Pokémon, daily and unlimited modes, region hint.">
+<meta property="og:description" content="Guess the hidden Pokémon in six tries. All 1025 Pokémon, daily and unlimited modes, region and silhouette hints.">
 <meta property="og:url" content="https://squirdle-daily.vercel.app/">
 <meta property="og:image" content="https://squirdle-daily.vercel.app/assets/social-preview.png">
 <meta property="og:image:width" content="1280">
@@ -28,7 +28,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Squirdle","url":"https://squirdle-daily.vercel.app/","description":"Daily Wordle-style game where every answer is a Pokémon name.","genre":["Puzzle","Word game"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Squirdle","url":"https://squirdle-daily.vercel.app/","description":"Daily Wordle-style game where every answer is a Pokémon name.","genre":["Puzzle","Word game"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en","pt-BR","es"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>
 /* Squirdle "Tidepool": deep water, shell-plate tiles, foam-white type.
    Aqua = right spot (water)   Shell = wrong spot   Rock = not in the name */
@@ -45,31 +45,50 @@ html{background:var(--abyss)}
 body{margin:0;color:var(--foam);font-family:var(--ui);background:var(--deep);overflow:hidden;overscroll-behavior:none;
   -webkit-user-select:none;user-select:none;touch-action:manipulation}
 button{font:inherit;color:inherit}
+[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+svg{flex:none}
 
-#app{height:100dvh;width:100%;max-width:560px;margin:0 auto;display:grid;grid-template-rows:auto auto 1fr auto;
+#app{height:100dvh;width:100%;max-width:560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;
   padding:env(safe-area-inset-top,0) max(8px,env(safe-area-inset-right,0)) env(safe-area-inset-bottom,0) max(8px,env(safe-area-inset-left,0))}
 
-header{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;padding:10px 4px 4px}
-.brand{display:flex;align-items:center;justify-content:center;gap:10px}
-.brand img{width:clamp(34px,5.6dvh,44px);height:auto}
-h1{margin:0;font:700 clamp(26px,5dvh,36px)/1 var(--disp);letter-spacing:.04em}
-.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--tile-line);background:var(--tide);color:var(--mist);
-  font:700 17px var(--disp);cursor:pointer;display:grid;place-items:center;padding:0}
-.ib svg{width:20px;height:20px}
+/* header: help + music | brand | language + stats */
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:10px 2px 6px}
+.side{display:flex;gap:6px}.side.r{justify-content:flex-end}
+.brand{display:flex;align-items:center;gap:8px}
+.brand img{width:clamp(28px,min(5.2dvh,9vw),40px);height:auto}
+h1{margin:0;font:700 clamp(20px,min(4.6dvh,6.6vw),32px)/1 var(--disp);letter-spacing:.04em;white-space:nowrap}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--tile-line);background:var(--tide);color:var(--mist);
+  font:700 17px var(--disp);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .2s,color .2s,border-color .2s}
+.ib svg{width:19px;height:19px}
+#lb{font:700 12px var(--disp);letter-spacing:.06em}
+#mb .eq{display:none;gap:2px;align-items:flex-end;height:14px}
+#mb .eq i{width:3px;height:100%;border-radius:2px;background:currentColor;transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+#mb .eq i:nth-child(2){animation-delay:-.3s}#mb .eq i:nth-child(3){animation-delay:-.6s}
+#mb.playing{background:var(--aqua);border-color:var(--aqua);color:var(--aqua-ink)}
+#mb.playing .note{display:none}#mb.playing .eq{display:flex}
+@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@media (max-width:350px){.brand img{display:none}.info{gap:5px}.chip{padding:0 9px;gap:5px;font-size:12px}#len{font-size:12px;padding:0 2px}#sil.on span{display:none}#sil.on canvas{margin:0}}
 
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:4px 0}
+/* mode row, then the round's info row */
+.bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:2px 0}
 #mode{display:flex;padding:3px;border-radius:999px;background:var(--abyss);border:1px solid var(--tile-line)}
 #mode button{border:0;background:none;color:var(--mist);font:800 13px var(--ui);padding:6px 15px;border-radius:999px;cursor:pointer}
 #mode button[aria-pressed=true]{background:var(--aqua);color:var(--aqua-ink)}
-.info{display:flex;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--tile-line);
-  background:none;color:var(--mist);font:800 13px var(--ui);white-space:nowrap}
-.pill svg{width:15px;height:15px;flex:none}
-#hint{color:var(--foam);cursor:pointer;border-style:dashed}
-#hint.on{background:var(--shell);border:1px solid var(--shell);color:var(--shell-ink);cursor:default}
+#gen{display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 10px 0 14px;border-radius:999px;border:1px solid var(--tile-line);
+  background:var(--abyss);color:var(--foam);font:800 13px var(--ui);cursor:pointer;white-space:nowrap}
+#gen svg{width:16px;height:16px;color:var(--mist)}
+.info{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 0 2px;flex-wrap:wrap}
+#len{color:var(--mist);font:800 13px var(--ui);padding:0 4px;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px dashed var(--tile-line);
+  background:none;color:var(--foam);font:800 13px var(--ui);white-space:nowrap;cursor:pointer}
+.chip svg{width:15px;height:15px}
+.chip canvas{width:22px;height:22px;margin:0 -2px 0 -4px}
+.chip.on{background:var(--shell);border:1px solid var(--shell);color:var(--shell-ink)}
+.chip:disabled{cursor:default}
+.chip:disabled:not(.on){opacity:.35}
 
-#stage{position:relative;min-height:0;display:grid;place-items:center;padding:4px 0}
+#stage{position:relative;min-height:0;min-width:0;display:grid;place-items:center;padding:4px 0}
 #board{display:grid;gap:var(--gap)}
 .row{display:grid;gap:var(--gap);grid-auto-flow:column}
 .t{width:var(--tile);height:var(--tile);border-radius:calc(var(--tile)*.22);display:grid;place-items:center;
@@ -102,59 +121,147 @@ h1{margin:0;font:700 clamp(26px,5dvh,36px)/1 var(--disp);letter-spacing:.04em}
 /* sheets */
 .scrim{position:fixed;inset:0;background:rgba(2,12,16,.82);display:none;z-index:10;align-items:flex-end;justify-content:center}
 .scrim.on{display:flex}
+.scrim.keep{display:flex;visibility:hidden;pointer-events:none}   /* music: stays alive (and playing) while closed */
+.scrim.keep.on{visibility:visible;pointer-events:auto}
 .sheet{width:100%;max-width:520px;max-height:90dvh;overflow:auto;background:var(--tide);border:1px solid var(--tile-line);border-bottom:0;
-  border-radius:24px 24px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom,0));text-align:center;animation:rise .28s cubic-bezier(.2,.9,.3,1.2);
+  border-radius:24px 24px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom,0));text-align:center;
   line-height:1.55;font-size:15px;-webkit-user-select:text;user-select:text}
+.scrim.on .sheet{animation:rise .28s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes rise{from{transform:translateY(40px);opacity:0}}
 @media (min-width:700px) and (min-height:600px){.scrim{align-items:center}.sheet{border-radius:24px;border-bottom:1px solid var(--tile-line)}}
 .grab{width:42px;height:5px;border-radius:9px;background:var(--tile-line);margin:-6px auto 12px}
 .sheet h2{font:700 24px var(--disp);margin:4px 0 2px}
 .sheet p{margin:8px 0}
+.sub{color:var(--mist);font-size:14px;margin:4px 0 0}
 .spr{width:min(150px,26dvh);height:min(150px,26dvh);object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
 .meta{color:var(--mist);font-weight:800;font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}
 .stats div{background:var(--deep);border:1px solid var(--tile-line);border-radius:14px;padding:8px 4px}
-.stats b{display:block;font:700 22px var(--disp)}.stats span{font-size:12px;color:var(--mist)}
+.stats b{display:block;font:700 22px var(--disp)}.stats span{font-size:12px;color:var(--mist);line-height:1.2;display:block}
 .dist{display:grid;grid-template-columns:14px 1fr;gap:4px 8px;align-items:center;margin:0 0 12px;text-align:left;font:700 13px var(--disp)}
 .dist i{display:block;min-width:26px;padding:2px 8px;border-radius:6px;background:var(--rock);color:var(--foam);font-style:normal;text-align:right}
 .dist i.me{background:var(--aqua);color:var(--aqua-ink)}
 .btn{background:var(--aqua);color:var(--aqua-ink);border:0;border-radius:999px;padding:12px 26px;margin:6px 4px;font:700 15px var(--disp);cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,60,70,.35)}
 .btn.alt{background:none;color:var(--foam);border:1px solid var(--tile-line);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
 .sheet small{display:block;color:var(--mist);font-size:13px;margin-top:8px}
 .demo{display:flex;gap:5px;justify-content:center;margin:10px 0 2px}.demo .t{--tile:38px}
+
+/* generation picker */
+.gens{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 8px}
+.gens button{border:1px solid var(--tile-line);background:var(--deep);border-radius:16px;padding:10px 4px 9px;cursor:pointer;color:var(--mist);
+  font:800 12px var(--ui);transition:background .15s,border-color .15s}
+.gens b{display:block;font:700 22px/1.15 var(--disp);color:var(--foam)}
+.gens button[aria-pressed=true]{background:var(--aqua);border-color:#7cecf5;color:var(--aqua-ink);box-shadow:inset 0 -3px 0 rgba(0,60,70,.3)}
+.gens button[aria-pressed=true] b{color:var(--aqua-ink)}
+#poolN{color:var(--mist);font-weight:800;font-size:14px;min-height:22px}
+#poolN.warn{color:var(--shell)}
+
+/* language */
+.opts{display:grid;gap:8px;margin:16px 0 6px}
+.opts button{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-radius:16px;border:1px solid var(--tile-line);
+  background:var(--deep);font:700 17px var(--disp);cursor:pointer;text-align:left}
+.opts button svg{width:20px;height:20px;color:var(--aqua);visibility:hidden}
+.opts button[aria-pressed=true]{border-color:var(--aqua)}
+.opts button[aria-pressed=true] svg{visibility:visible}
+
+/* silhouette: "Who's that Pokémon?" */
+.wtp{position:relative;width:min(230px,34dvh);aspect-ratio:1;margin:14px auto 8px;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 5px var(--deep),0 0 0 7px var(--tile-line)}
+.wtp::before{content:"";position:absolute;inset:-25%;background:repeating-conic-gradient(#2cbfd1 0 9deg,#3ad8e8 9deg 18deg)}
+.wtp::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 40%,rgba(2,42,49,.45))}
+.wtp canvas{position:absolute;inset:11%;width:78%;height:78%;z-index:1}
+.wtp.pop::before{animation:spin 1.1s cubic-bezier(.2,.8,.3,1)}
+.wtp.pop canvas{animation:silpop .45s cubic-bezier(.2,.9,.3,1.35)}
+@keyframes silpop{from{transform:scale(.55);opacity:0}}
+.wtp .spin{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;z-index:2;
+  border:4px solid rgba(2,42,49,.25);border-top-color:var(--aqua-ink);animation:spin .8s linear infinite;display:none}
+.wtp.load .spin{display:block}
+@keyframes spin{to{transform:rotate(1turn)}}
+#silErr{color:var(--shell);font-weight:800;font-size:14px}
+
+/* music */
+.yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--abyss);border:1px solid var(--tile-line);margin:14px 0 10px}
+.yt>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+#musOff{display:grid;place-items:center;padding:16px;color:var(--mist);font-weight:800;font-size:14px}
+.mixes{display:grid;gap:6px;margin:0 0 6px}
+.mixes button{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--tile-line);background:var(--deep);
+  font:700 14px var(--ui);cursor:pointer;text-align:left;color:var(--foam)}
+.mixes button svg{width:14px;height:14px;color:var(--mist)}
+.mixes button[aria-pressed=true]{border-color:var(--aqua);color:var(--aqua)}
+.mixes button[aria-pressed=true] svg{color:var(--aqua)}
+.lnk{display:inline-block;color:var(--aqua);font-weight:800;font-size:14px;text-decoration:none;margin:6px 0 2px}
+.lnk:hover{text-decoration:underline}
 
 .bub{position:fixed;bottom:-30px;border-radius:50%;border:2px solid rgba(191,246,255,.7);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),rgba(53,208,224,.08) 60%);pointer-events:none;z-index:20;animation:up linear forwards}
 @keyframes up{to{transform:translate3d(var(--dx),-115dvh,0);opacity:.2}}
 
-@media (hover:hover){.k:hover{background:var(--key-hi)}.ib:hover,#hint:not(.on):hover{color:var(--foam);border-color:var(--aqua)}}
-@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media (hover:hover){.k:hover{background:var(--key-hi)}
+  .ib:hover,#gen:hover,.chip:not(:disabled):not(.on):hover,.gens button:hover,.opts button:hover,.mixes button:hover{color:var(--foam);border-color:var(--aqua)}
+  #mb.playing:hover{color:var(--aqua-ink)}.gens button[aria-pressed=true]:hover{color:var(--aqua-ink)}.mixes button[aria-pressed=true]:hover{color:var(--aqua)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <button class="ib" id="hb" type="button" aria-label="How to play">?</button>
-    <div class="brand"><img src="assets/icon-192.png" alt="" width="44" height="44"><h1>SQUIRDLE</h1></div>
-    <button class="ib" id="sb" type="button" aria-label="Statistics"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1.5"/><rect x="10" y="7" width="4" height="14" rx="1.5"/><rect x="17" y="3" width="4" height="18" rx="1.5"/></svg></button>
+    <div class="side">
+      <button class="ib" id="hb" type="button" data-ta="help">?</button>
+      <button class="ib" id="mb" type="button" data-ta="music"><svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    </div>
+    <div class="brand"><img src="assets/icon-192.png" alt="" width="40" height="40"><h1>SQUIRDLE</h1></div>
+    <div class="side r">
+      <button class="ib" id="lb" type="button" data-ta="lang">EN</button>
+      <button class="ib" id="sb" type="button" data-ta="stats"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1.5"/><rect x="10" y="7" width="4" height="14" rx="1.5"/><rect x="17" y="3" width="4" height="18" rx="1.5"/></svg></button>
+    </div>
   </header>
   <div class="bar">
-    <div id="mode"><button type="button" data-m="daily">Daily</button><button type="button" data-m="unlimited">Unlimited</button></div>
-    <div class="info"><span class="pill" id="len"></span><button class="pill" id="hint" type="button"></button></div>
+    <div id="mode" role="group" data-ta="modes"><button type="button" data-m="daily" data-t="daily">Daily</button><button type="button" data-m="unlimited" data-t="unlimited">Unlimited</button></div>
+    <button id="gen" type="button" hidden><span id="genT">Gen I–IX</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
-  <div id="stage"><div id="toast" role="status" aria-live="polite"></div><div id="board" aria-label="Guesses"></div></div>
+  <div class="info"><span id="len"></span><button class="chip" id="hint" type="button"></button><button class="chip" id="sil" type="button"></button></div>
+  <div id="stage"><div id="toast" role="status" aria-live="polite"></div><div id="board" data-ta="board"></div></div>
   <div id="kb"></div>
 </div>
+
 <div class="scrim" id="endS"><div class="sheet" id="end" role="dialog" aria-modal="true"></div></div>
+
 <div class="scrim" id="helpS"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ht">
-  <div class="grab"></div><h2 id="ht">How to play</h2>
-  <p>Find the hidden <b>Pokémon</b> in <b>6 tries</b>. Every guess must be a real Pokémon name with the same number of letters as the answer.</p>
-  <div class="demo"><div class="t ok">E</div><div class="t">E</div><div class="t">V</div><div class="t">E</div><div class="t">E</div></div><small><b style="color:var(--aqua)">Aqua</b>: right letter, right spot</small>
-  <div class="demo"><div class="t">A</div><div class="t">B</div><div class="t pr">S</div><div class="t">O</div><div class="t">L</div></div><small><b style="color:var(--shell)">Shell</b>: in the name, wrong spot</small>
-  <div class="demo"><div class="t">D</div><div class="t">I</div><div class="t no">T</div><div class="t">T</div><div class="t">O</div></div><small><b>Rock</b>: not in the name</small>
-  <p>Stuck? <b>Region hint</b> shows where the Pokémon debuted, from Kanto to Paldea. Your shared result mentions it.</p>
-  <p><b>Daily</b> is the same Pokémon for everyone, new at midnight. <b>Unlimited</b> deals a new one whenever you want.</p>
-  <button class="btn" type="button" data-close>Start guessing</button>
+  <div class="grab"></div><h2 id="ht" data-t="help">How to play</h2>
+  <div id="helpBody"></div>
+  <button class="btn" type="button" data-close data-t="start">Start guessing</button>
 </div></div>
+
+<div class="scrim" id="genS"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="grab"></div><h2 id="gt" data-t="gensTitle">Generations</h2>
+  <p class="sub" data-t="gensSub"></p>
+  <div class="gens" id="gens"></div>
+  <div id="poolN" aria-live="polite"></div>
+  <button class="btn alt" type="button" id="allG" data-t="all">All</button><button class="btn" type="button" data-close data-t="done">Done</button>
+</div></div>
+
+<div class="scrim" id="langS"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lt">
+  <div class="grab"></div><h2 id="lt" data-t="lang">Language</h2>
+  <div class="opts" id="opts"></div>
+</div></div>
+
+<div class="scrim" id="silS"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+  <div class="grab"></div><h2 id="st" data-t="wtp">Who's that Pokémon?</h2>
+  <div class="wtp" id="wtp"><canvas id="silc" role="img" data-ta="silAlt"></canvas><div class="spin"></div></div>
+  <p id="silErr" data-t="silErr" hidden></p>
+  <small data-t="silNote"></small>
+  <button class="btn" type="button" data-close data-t="keepGuessing">Keep guessing</button>
+</div></div>
+
+<div class="scrim keep" id="musS"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="grab"></div><h2 id="mt" data-t="music">Pokémon music</h2>
+  <p class="sub" data-t="musicSub"></p>
+  <div class="yt"><div id="ytp"></div><div id="musOff" data-t="musicOff" hidden></div></div>
+  <div class="mixes" id="mixes"></div>
+  <a class="lnk" id="chan" href="https://www.youtube.com/@sloppyboyradio" target="_blank" rel="noopener" data-t="channel">sloppyboy on YouTube</a><br>
+  <button class="btn alt" type="button" data-close data-t="close">Close</button>
+</div></div>
+
 <script>
 "use strict";
 /* ---------- Pokédex: #1-#1025 in National Dex order (tools/build_dex.py).
@@ -162,13 +269,87 @@ h1{margin:0;font:700 clamp(26px,5dvh,36px)/1 var(--disp);letter-spacing:.04em}
 const DEX="BULBASAUR IVYSAUR VENUSAUR CHARMANDER CHARMELEON CHARIZARD SQUIRTLE WARTORTLE BLASTOISE CATERPIE METAPOD BUTTERFREE WEEDLE KAKUNA BEEDRILL PIDGEY PIDGEOTTO PIDGEOT RATTATA RATICATE SPEAROW FEAROW EKANS ARBOK PIKACHU RAICHU SANDSHREW SANDSLASH *NIDORAN NIDORINA NIDOQUEEN *NIDORAN NIDORINO NIDOKING CLEFAIRY CLEFABLE VULPIX NINETALES JIGGLYPUFF WIGGLYTUFF ZUBAT GOLBAT ODDISH GLOOM VILEPLUME PARAS PARASECT VENONAT VENOMOTH DIGLETT DUGTRIO MEOWTH PERSIAN PSYDUCK GOLDUCK MANKEY PRIMEAPE GROWLITHE ARCANINE POLIWAG POLIWHIRL POLIWRATH ABRA KADABRA ALAKAZAM MACHOP MACHOKE MACHAMP BELLSPROUT WEEPINBELL VICTREEBEL TENTACOOL TENTACRUEL GEODUDE GRAVELER GOLEM PONYTA RAPIDASH SLOWPOKE SLOWBRO MAGNEMITE MAGNETON *FARFETCHD DODUO DODRIO SEEL DEWGONG GRIMER MUK SHELLDER CLOYSTER GASTLY HAUNTER GENGAR ONIX DROWZEE HYPNO KRABBY KINGLER VOLTORB ELECTRODE EXEGGCUTE EXEGGUTOR CUBONE MAROWAK HITMONLEE HITMONCHAN LICKITUNG KOFFING WEEZING RHYHORN RHYDON CHANSEY TANGELA KANGASKHAN HORSEA SEADRA GOLDEEN SEAKING STARYU STARMIE *MRMIME SCYTHER JYNX ELECTABUZZ MAGMAR PINSIR TAUROS MAGIKARP GYARADOS LAPRAS DITTO EEVEE VAPOREON JOLTEON FLAREON PORYGON OMANYTE OMASTAR KABUTO KABUTOPS AERODACTYL SNORLAX ARTICUNO ZAPDOS MOLTRES DRATINI DRAGONAIR DRAGONITE MEWTWO MEW CHIKORITA BAYLEEF MEGANIUM CYNDAQUIL QUILAVA TYPHLOSION TOTODILE CROCONAW FERALIGATR SENTRET FURRET HOOTHOOT NOCTOWL LEDYBA LEDIAN SPINARAK ARIADOS CROBAT CHINCHOU LANTURN PICHU CLEFFA IGGLYBUFF TOGEPI TOGETIC NATU XATU MAREEP FLAAFFY AMPHAROS BELLOSSOM MARILL AZUMARILL SUDOWOODO POLITOED HOPPIP SKIPLOOM JUMPLUFF AIPOM SUNKERN SUNFLORA YANMA WOOPER QUAGSIRE ESPEON UMBREON MURKROW SLOWKING MISDREAVUS UNOWN WOBBUFFET GIRAFARIG PINECO FORRETRESS DUNSPARCE GLIGAR STEELIX SNUBBULL GRANBULL QWILFISH SCIZOR SHUCKLE HERACROSS SNEASEL TEDDIURSA URSARING SLUGMA MAGCARGO SWINUB PILOSWINE CORSOLA REMORAID OCTILLERY DELIBIRD MANTINE SKARMORY HOUNDOUR HOUNDOOM KINGDRA PHANPY DONPHAN *PORYGON STANTLER SMEARGLE TYROGUE HITMONTOP SMOOCHUM ELEKID MAGBY MILTANK BLISSEY RAIKOU ENTEI SUICUNE LARVITAR PUPITAR TYRANITAR LUGIA *HOOH CELEBI TREECKO GROVYLE SCEPTILE TORCHIC COMBUSKEN BLAZIKEN MUDKIP MARSHTOMP SWAMPERT POOCHYENA MIGHTYENA ZIGZAGOON LINOONE WURMPLE SILCOON BEAUTIFLY CASCOON DUSTOX LOTAD LOMBRE LUDICOLO SEEDOT NUZLEAF SHIFTRY TAILLOW SWELLOW WINGULL PELIPPER RALTS KIRLIA GARDEVOIR SURSKIT MASQUERAIN SHROOMISH BRELOOM SLAKOTH VIGOROTH SLAKING NINCADA NINJASK SHEDINJA WHISMUR LOUDRED EXPLOUD MAKUHITA HARIYAMA AZURILL NOSEPASS SKITTY DELCATTY SABLEYE MAWILE ARON LAIRON AGGRON MEDITITE MEDICHAM ELECTRIKE MANECTRIC PLUSLE MINUN VOLBEAT ILLUMISE ROSELIA GULPIN SWALOT CARVANHA SHARPEDO WAILMER WAILORD NUMEL CAMERUPT TORKOAL SPOINK GRUMPIG SPINDA TRAPINCH VIBRAVA FLYGON CACNEA CACTURNE SWABLU ALTARIA ZANGOOSE SEVIPER LUNATONE SOLROCK BARBOACH WHISCASH CORPHISH CRAWDAUNT BALTOY CLAYDOL LILEEP CRADILY ANORITH ARMALDO FEEBAS MILOTIC CASTFORM KECLEON SHUPPET BANETTE DUSKULL DUSCLOPS TROPIUS CHIMECHO ABSOL WYNAUT SNORUNT GLALIE SPHEAL SEALEO WALREIN CLAMPERL HUNTAIL GOREBYSS RELICANTH LUVDISC BAGON SHELGON SALAMENCE BELDUM METANG METAGROSS REGIROCK REGICE REGISTEEL LATIAS LATIOS KYOGRE GROUDON RAYQUAZA JIRACHI DEOXYS TURTWIG GROTLE TORTERRA CHIMCHAR MONFERNO INFERNAPE PIPLUP PRINPLUP EMPOLEON STARLY STARAVIA STARAPTOR BIDOOF BIBAREL KRICKETOT KRICKETUNE SHINX LUXIO LUXRAY BUDEW ROSERADE CRANIDOS RAMPARDOS SHIELDON BASTIODON BURMY WORMADAM MOTHIM COMBEE VESPIQUEN PACHIRISU BUIZEL FLOATZEL CHERUBI CHERRIM SHELLOS GASTRODON AMBIPOM DRIFLOON DRIFBLIM BUNEARY LOPUNNY MISMAGIUS HONCHKROW GLAMEOW PURUGLY CHINGLING STUNKY SKUNTANK BRONZOR BRONZONG BONSLY *MIMEJR HAPPINY CHATOT SPIRITOMB GIBLE GABITE GARCHOMP MUNCHLAX RIOLU LUCARIO HIPPOPOTAS HIPPOWDON SKORUPI DRAPION CROAGUNK TOXICROAK CARNIVINE FINNEON LUMINEON MANTYKE SNOVER ABOMASNOW WEAVILE MAGNEZONE LICKILICKY RHYPERIOR TANGROWTH ELECTIVIRE MAGMORTAR TOGEKISS YANMEGA LEAFEON GLACEON GLISCOR MAMOSWINE *PORYGONZ GALLADE PROBOPASS DUSKNOIR FROSLASS ROTOM UXIE MESPRIT AZELF DIALGA PALKIA HEATRAN REGIGIGAS GIRATINA CRESSELIA PHIONE MANAPHY DARKRAI SHAYMIN ARCEUS VICTINI SNIVY SERVINE SERPERIOR TEPIG PIGNITE EMBOAR OSHAWOTT DEWOTT SAMUROTT PATRAT WATCHOG LILLIPUP HERDIER STOUTLAND PURRLOIN LIEPARD PANSAGE SIMISAGE PANSEAR SIMISEAR PANPOUR SIMIPOUR MUNNA MUSHARNA PIDOVE TRANQUILL UNFEZANT BLITZLE ZEBSTRIKA ROGGENROLA BOLDORE GIGALITH WOOBAT SWOOBAT DRILBUR EXCADRILL AUDINO TIMBURR GURDURR CONKELDURR TYMPOLE PALPITOAD SEISMITOAD THROH SAWK SEWADDLE SWADLOON LEAVANNY VENIPEDE WHIRLIPEDE SCOLIPEDE COTTONEE WHIMSICOTT PETILIL LILLIGANT BASCULIN SANDILE KROKOROK KROOKODILE DARUMAKA DARMANITAN MARACTUS DWEBBLE CRUSTLE SCRAGGY SCRAFTY SIGILYPH YAMASK COFAGRIGUS TIRTOUGA CARRACOSTA ARCHEN ARCHEOPS TRUBBISH GARBODOR ZORUA ZOROARK MINCCINO CINCCINO GOTHITA GOTHORITA GOTHITELLE SOLOSIS DUOSION REUNICLUS DUCKLETT SWANNA VANILLITE VANILLISH VANILLUXE DEERLING SAWSBUCK EMOLGA KARRABLAST ESCAVALIER FOONGUS AMOONGUSS FRILLISH JELLICENT ALOMOMOLA JOLTIK GALVANTULA FERROSEED FERROTHORN KLINK KLANG KLINKLANG TYNAMO EELEKTRIK EELEKTROSS ELGYEM BEHEEYEM LITWICK LAMPENT CHANDELURE AXEW FRAXURE HAXORUS CUBCHOO BEARTIC CRYOGONAL SHELMET ACCELGOR STUNFISK MIENFOO MIENSHAO DRUDDIGON GOLETT GOLURK PAWNIARD BISHARP BOUFFALANT RUFFLET BRAVIARY VULLABY MANDIBUZZ HEATMOR DURANT DEINO ZWEILOUS HYDREIGON LARVESTA VOLCARONA COBALION TERRAKION VIRIZION TORNADUS THUNDURUS RESHIRAM ZEKROM LANDORUS KYUREM KELDEO MELOETTA GENESECT CHESPIN QUILLADIN CHESNAUGHT FENNEKIN BRAIXEN DELPHOX FROAKIE FROGADIER GRENINJA BUNNELBY DIGGERSBY FLETCHLING FLETCHINDER TALONFLAME SCATTERBUG SPEWPA VIVILLON LITLEO PYROAR FLABEBE FLOETTE FLORGES SKIDDO GOGOAT PANCHAM PANGORO FURFROU ESPURR MEOWSTIC HONEDGE DOUBLADE AEGISLASH SPRITZEE AROMATISSE SWIRLIX SLURPUFF INKAY MALAMAR BINACLE BARBARACLE SKRELP DRAGALGE CLAUNCHER CLAWITZER HELIOPTILE HELIOLISK TYRUNT TYRANTRUM AMAURA AURORUS SYLVEON HAWLUCHA DEDENNE CARBINK GOOMY SLIGGOO GOODRA KLEFKI PHANTUMP TREVENANT PUMPKABOO GOURGEIST BERGMITE AVALUGG NOIBAT NOIVERN XERNEAS YVELTAL ZYGARDE DIANCIE HOOPA VOLCANION ROWLET DARTRIX DECIDUEYE LITTEN TORRACAT INCINEROAR POPPLIO BRIONNE PRIMARINA PIKIPEK TRUMBEAK TOUCANNON YUNGOOS GUMSHOOS GRUBBIN CHARJABUG VIKAVOLT CRABRAWLER CRABOMINABLE ORICORIO CUTIEFLY RIBOMBEE ROCKRUFF LYCANROC WISHIWASHI MAREANIE TOXAPEX MUDBRAY MUDSDALE DEWPIDER ARAQUANID FOMANTIS LURANTIS MORELULL SHIINOTIC SALANDIT SALAZZLE STUFFUL BEWEAR BOUNSWEET STEENEE TSAREENA COMFEY ORANGURU PASSIMIAN WIMPOD GOLISOPOD SANDYGAST PALOSSAND PYUKUMUKU *TYPENULL SILVALLY MINIOR KOMALA TURTONATOR TOGEDEMARU MIMIKYU BRUXISH DRAMPA DHELMISE *JANGMOO *HAKAMOO *KOMMOO *TAPUKOKO *TAPULELE *TAPUBULU *TAPUFINI COSMOG COSMOEM SOLGALEO LUNALA NIHILEGO BUZZWOLE PHEROMOSA XURKITREE CELESTEELA KARTANA GUZZLORD NECROZMA MAGEARNA MARSHADOW POIPOLE NAGANADEL STAKATAKA BLACEPHALON ZERAORA MELTAN MELMETAL GROOKEY THWACKEY RILLABOOM SCORBUNNY RABOOT CINDERACE SOBBLE DRIZZILE INTELEON SKWOVET GREEDENT ROOKIDEE CORVISQUIRE CORVIKNIGHT BLIPBUG DOTTLER ORBEETLE NICKIT THIEVUL GOSSIFLEUR ELDEGOSS WOOLOO DUBWOOL CHEWTLE DREDNAW YAMPER BOLTUND ROLYCOLY CARKOL COALOSSAL APPLIN FLAPPLE APPLETUN SILICOBRA SANDACONDA CRAMORANT ARROKUDA BARRASKEWDA TOXEL TOXTRICITY SIZZLIPEDE CENTISKORCH CLOBBOPUS GRAPPLOCT SINISTEA POLTEAGEIST HATENNA HATTREM HATTERENE IMPIDIMP MORGREM GRIMMSNARL OBSTAGOON PERRSERKER CURSOLA *SIRFETCHD *MRRIME RUNERIGUS MILCERY ALCREMIE FALINKS PINCURCHIN SNOM FROSMOTH STONJOURNER EISCUE INDEEDEE MORPEKO CUFANT COPPERAJAH DRACOZOLT ARCTOZOLT DRACOVISH ARCTOVISH DURALUDON DREEPY DRAKLOAK DRAGAPULT ZACIAN ZAMAZENTA ETERNATUS KUBFU URSHIFU ZARUDE REGIELEKI REGIDRAGO GLASTRIER SPECTRIER CALYREX WYRDEER KLEAVOR URSALUNA BASCULEGION SNEASLER OVERQWIL ENAMORUS SPRIGATITO FLORAGATO MEOWSCARADA FUECOCO CROCALOR SKELEDIRGE QUAXLY QUAXWELL QUAQUAVAL LECHONK OINKOLOGNE TAROUNTULA SPIDOPS NYMBLE LOKIX PAWMI PAWMO PAWMOT TANDEMAUS MAUSHOLD FIDOUGH DACHSBUN SMOLIV DOLLIV ARBOLIVA SQUAWKABILLY NACLI NACLSTACK GARGANACL CHARCADET ARMAROUGE CERULEDGE TADBULB BELLIBOLT WATTREL KILOWATTREL MASCHIFF MABOSSTIFF SHROODLE GRAFAIAI BRAMBLIN BRAMBLEGHAST TOEDSCOOL TOEDSCRUEL KLAWF CAPSAKID SCOVILLAIN RELLOR RABSCA FLITTLE ESPATHRA TINKATINK TINKATUFF TINKATON WIGLETT WUGTRIO BOMBIRDIER FINIZEN PALAFIN VAROOM REVAVROOM CYCLIZAR ORTHWORM GLIMMET GLIMMORA GREAVARD HOUNDSTONE FLAMIGO CETODDLE CETITAN VELUZA DONDOZO TATSUGIRI ANNIHILAPE CLODSIRE FARIGIRAF DUDUNSPARCE KINGAMBIT *GREATTUSK *SCREAMTAIL *BRUTEBONNET *FLUTTERMANE *SLITHERWING *SANDYSHOCKS *IRONTREADS *IRONBUNDLE *IRONHANDS *IRONJUGULIS *IRONMOTH *IRONTHORNS FRIGIBAX ARCTIBAX BAXCALIBUR GIMMIGHOUL GHOLDENGO *WOCHIEN *CHIENPAO *TINGLU *CHIYU *ROARINGMOON *IRONVALIANT KORAIDON MIRAIDON *WALKINGWAKE *IRONLEAVES DIPPLIN POLTCHAGEIST SINISTCHA OKIDOGI MUNKIDORI FEZANDIPITI OGERPON ARCHALUDON HYDRAPPLE *GOUGINGFIRE *RAGINGBOLT *IRONBOULDER *IRONCROWN TERAPAGOS PECHARUNT".split(" ");
 const MINL=5,MAXL=11,TRIES=6,SITE="https://squirdle-daily.vercel.app/";
 const REGIONS=[[151,"Kanto","I"],[251,"Johto","II"],[386,"Hoenn","III"],[493,"Sinnoh","IV"],[649,"Unova","V"],[721,"Kalos","VI"],[809,"Alola","VII"],[898,"Galar","VIII"],[905,"Hisui","VIII"],[1025,"Paldea","IX"]];
+const GENS=[[151,"I","Kanto"],[251,"II","Johto"],[386,"III","Hoenn"],[493,"IV","Sinnoh"],[649,"V","Unova"],[721,"VI","Kalos"],[809,"VII","Alola"],[905,"VIII","Galar"],[1025,"IX","Paldea"]];
 const regionOf=id=>REGIONS.findIndex(r=>id<=r[0]);
+const genOf=id=>GENS.findIndex(g=>id<=g[0])+1;   // 1..9
 const NAME=id=>DEX[id-1].replace("*","");
 
-const VALID={},BUCKET={};   // VALID[len][name]=dex no. ; BUCKET[len]=[answer dex nos.]
+/* ---------- Pick a Sloppyboy mix: Pokémon music from youtube.com/@sloppyboyradio.
+   Add a mix as {id:"<11-char YouTube video id>", t:"Title"}. With no mixes listed, the
+   player plays the channel's uploads. */
+const MUSIC={channel:"https://www.youtube.com/@sloppyboyradio",uploads:"UUHI6G9v0uWK9h4YJ36ccgGQ",mixes:[]};
+
+/* ---------- Text in English, Portuguese (Brazil) and Spanish ---------- */
+const L10N={
+en:{name:"English",title:"Squirdle – Daily Pokémon Wordle",help:"How to play",stats:"Statistics",music:"Pokémon music",lang:"Language",modes:"Game mode",board:"Guesses",
+  daily:"Daily",unlimited:"Unlimited",letters:n=>n+" letters",region:"Region",silhouette:"Silhouette",
+  regionShow:"Show the region hint",regionAria:r=>"Region: "+r,silShow:"Show the silhouette hint",silAgain:"See the silhouette again",
+  gensAria:s=>"Generations in Unlimited: "+s,nGens:n=>n+" gens",gensTitle:"Generations",gensSub:"Unlimited only deals Pokémon from the generations you pick.",
+  pool:n=>n+" Pokémon in the mix",oneGen:"Keep at least one generation",all:"All",done:"Done",gensNext:"New generations start with the next Pokémon",
+  notEnough:"Not enough letters",notPoke:"Not a Pokémon",didYouMean:n=>"Not a Pokémon. "+n+"?",already:n=>"Already tried "+n,copied:"Copied to clipboard",noCopy:"Copy not available",
+  won:n=>n+"!",lost:n=>"It was "+n,no:"No.",
+  solved:(n,r,s)=>"Solved in "+n+"/"+TRIES+(r&&s?" with the region and silhouette hints":r?" with the region hint":s?" with the silhouette hint":""),
+  lostMsg:"Better luck with the next one",next:"Next Pokémon",share:"Share",shareResult:"Share result",close:"Close",nextIn:"Next Pokémon in",
+  played:"Played",winPct:"Won",streak:"Streak",best:"Best streak",yourStats:"Your daily stats",dist:"Guess distribution",
+  shareUnl:"Squirdle Unlimited",shareTags:(n,r,s)=>"("+n+" letters"+(r&&s?", region + silhouette hints":r?", region hint":s?", silhouette hint":"")+")",
+  wtp:"Who's that Pokémon?",silNote:"Your shared result will mention this hint.",silAlt:"Silhouette of the hidden Pokémon",
+  silErr:"Couldn't load the silhouette. Check your connection, then tap Silhouette again.",keepGuessing:"Keep guessing",
+  musicSub:"Mixes from sloppyboy radio on YouTube. Close this and the music keeps playing.",musicOff:"Couldn't load the YouTube player. Check your connection and try again.",
+  channel:"Open sloppyboy on YouTube",playing:"Pokémon music (playing)",del:"Delete",start:"Start guessing",
+  tiles:[["Aqua","right letter, right spot"],["Shell","in the name, wrong spot"],["Rock","not in the name"]],
+  helpIntro:"Find the hidden <b>Pokémon</b> in <b>6 tries</b>. Every guess must be a real Pokémon name with the same number of letters as the answer.",
+  helpHints:"Stuck? <b>Region</b> shows where the Pokémon debuted and <b>Silhouette</b> shows its shape. Your shared result mentions the hints you used.",
+  helpModes:"<b>Daily</b> is the same Pokémon for everyone, new at midnight. <b>Unlimited</b> deals a new one whenever you want, from the generations you pick."},
+pt:{name:"Português",title:"Squirdle – Wordle de Pokémon diário",help:"Como jogar",stats:"Estatísticas",music:"Música Pokémon",lang:"Idioma",modes:"Modo de jogo",board:"Palpites",
+  daily:"Diário",unlimited:"Ilimitado",letters:n=>n+" letras",region:"Região",silhouette:"Silhueta",
+  regionShow:"Mostrar a dica de região",regionAria:r=>"Região: "+r,silShow:"Mostrar a dica de silhueta",silAgain:"Ver a silhueta de novo",
+  gensAria:s=>"Gerações no Ilimitado: "+s,nGens:n=>n+" gerações",gensTitle:"Gerações",gensSub:"O Ilimitado só sorteia Pokémon das gerações que você escolher.",
+  pool:n=>n+" Pokémon no sorteio",oneGen:"Mantenha pelo menos uma geração",all:"Todas",done:"Pronto",gensNext:"As gerações novas valem a partir do próximo Pokémon",
+  notEnough:"Faltam letras",notPoke:"Não é um Pokémon",didYouMean:n=>"Não é um Pokémon. "+n+"?",already:n=>"Você já tentou "+n,copied:"Copiado",noCopy:"Não foi possível copiar",
+  won:n=>n+"!",lost:n=>"Era "+n,no:"Nº",
+  solved:(n,r,s)=>"Resolvido em "+n+"/"+TRIES+(r&&s?" com as dicas de região e silhueta":r?" com a dica de região":s?" com a dica de silhueta":""),
+  lostMsg:"Mais sorte no próximo",next:"Próximo Pokémon",share:"Compartilhar",shareResult:"Compartilhar resultado",close:"Fechar",nextIn:"Próximo Pokémon em",
+  played:"Jogos",winPct:"Vitórias",streak:"Sequência",best:"Melhor sequência",yourStats:"Suas estatísticas do Diário",dist:"Distribuição de tentativas",
+  shareUnl:"Squirdle Ilimitado",shareTags:(n,r,s)=>"("+n+" letras"+(r&&s?", dicas de região + silhueta":r?", dica de região":s?", dica de silhueta":"")+")",
+  wtp:"Quem é esse Pokémon?",silNote:"O resultado compartilhado vai mencionar esta dica.",silAlt:"Silhueta do Pokémon escondido",
+  silErr:"Não deu para carregar a silhueta. Confira sua conexão e toque em Silhueta de novo.",keepGuessing:"Continuar",
+  musicSub:"Mixes do canal sloppyboy no YouTube. Pode fechar que a música continua tocando.",musicOff:"Não deu para carregar o player do YouTube. Confira sua conexão e tente de novo.",
+  channel:"Abrir o sloppyboy no YouTube",playing:"Música Pokémon (tocando)",del:"Apagar",start:"Começar",
+  tiles:[["Água","letra certa, lugar certo"],["Casco","está no nome, em outro lugar"],["Pedra","não está no nome"]],
+  helpIntro:"Descubra o <b>Pokémon</b> escondido em <b>6 tentativas</b>. Cada palpite precisa ser o nome de um Pokémon de verdade, com o mesmo número de letras da resposta.",
+  helpHints:"Travou? <b>Região</b> mostra onde o Pokémon estreou e <b>Silhueta</b> mostra o formato dele. O resultado compartilhado menciona as dicas que você usou.",
+  helpModes:"O <b>Diário</b> é o mesmo Pokémon para todo mundo, com um novo à meia-noite. O <b>Ilimitado</b> sorteia um novo quando você quiser, das gerações que você escolher."},
+es:{name:"Español",title:"Squirdle – Wordle diario de Pokémon",help:"Cómo jugar",stats:"Estadísticas",music:"Música Pokémon",lang:"Idioma",modes:"Modo de juego",board:"Intentos",
+  daily:"Diario",unlimited:"Ilimitado",letters:n=>n+" letras",region:"Región",silhouette:"Silueta",
+  regionShow:"Mostrar la pista de región",regionAria:r=>"Región: "+r,silShow:"Mostrar la pista de silueta",silAgain:"Ver la silueta otra vez",
+  gensAria:s=>"Generaciones en Ilimitado: "+s,nGens:n=>n+" generaciones",gensTitle:"Generaciones",gensSub:"El modo Ilimitado solo saca Pokémon de las generaciones que elijas.",
+  pool:n=>n+" Pokémon en juego",oneGen:"Deja al menos una generación",all:"Todas",done:"Listo",gensNext:"Las nuevas generaciones empiezan con el próximo Pokémon",
+  notEnough:"Faltan letras",notPoke:"No es un Pokémon",didYouMean:n=>"No es un Pokémon. ¿"+n+"?",already:n=>"Ya probaste "+n,copied:"Copiado",noCopy:"No se pudo copiar",
+  won:n=>"¡"+n+"!",lost:n=>"Era "+n,no:"N.º",
+  solved:(n,r,s)=>"Resuelto en "+n+"/"+TRIES+(r&&s?" con las pistas de región y silueta":r?" con la pista de región":s?" con la pista de silueta":""),
+  lostMsg:"Suerte con el próximo",next:"Siguiente Pokémon",share:"Compartir",shareResult:"Compartir resultado",close:"Cerrar",nextIn:"Siguiente Pokémon en",
+  played:"Jugadas",winPct:"Victorias",streak:"Racha",best:"Mejor racha",yourStats:"Tus estadísticas del Diario",dist:"Distribución de intentos",
+  shareUnl:"Squirdle Ilimitado",shareTags:(n,r,s)=>"("+n+" letras"+(r&&s?", pistas de región + silueta":r?", pista de región":s?", pista de silueta":"")+")",
+  wtp:"¿Quién es ese Pokémon?",silNote:"Tu resultado compartido mencionará esta pista.",silAlt:"Silueta del Pokémon oculto",
+  silErr:"No se pudo cargar la silueta. Revisa tu conexión y vuelve a tocar Silueta.",keepGuessing:"Seguir adivinando",
+  musicSub:"Mixes del canal sloppyboy en YouTube. Ciérralo y la música sigue sonando.",musicOff:"No se pudo cargar el reproductor de YouTube. Revisa tu conexión e inténtalo otra vez.",
+  channel:"Abrir sloppyboy en YouTube",playing:"Música Pokémon (sonando)",del:"Borrar",start:"Empezar",
+  tiles:[["Agua","letra correcta, lugar correcto"],["Caparazón","está en el nombre, en otro lugar"],["Roca","no está en el nombre"]],
+  helpIntro:"Encuentra el <b>Pokémon</b> oculto en <b>6 intentos</b>. Cada intento debe ser el nombre de un Pokémon real con el mismo número de letras que la respuesta.",
+  helpHints:"¿Atascado? <b>Región</b> muestra dónde debutó el Pokémon y <b>Silueta</b> muestra su forma. Tu resultado compartido menciona las pistas que usaste.",
+  helpModes:"El <b>Diario</b> es el mismo Pokémon para todos, con uno nuevo a medianoche. El <b>Ilimitado</b> te da uno nuevo cuando quieras, de las generaciones que elijas."}};
+
+/* ---------- Answer pool ----------
+   Every name is a valid guess; only plain one-word names of 5-11 letters can be answers. */
+const VALID={},ANSWERS=[];   // VALID[len][name]=dex no. ; ANSWERS=[dex nos.]
 DEX.forEach((raw,i)=>{const id=i+1,n=raw.replace("*",""),L=n.length,v=VALID[L]||(VALID[L]={});
   if(v[n])return;v[n]=id;
-  if(raw[0]!=="*"&&L>=MINL&&L<=MAXL)(BUCKET[L]||(BUCKET[L]=[])).push(id)});
+  if(raw[0]!=="*"&&L>=MINL&&L<=MAXL)ANSWERS.push(id)});
+function makePool(keep){const bucket={},lens=[],weight={};let wsum=0,size=0;
+  ANSWERS.forEach(id=>{if(keep&&!keep(id))return;const L=NAME(id).length;(bucket[L]||(bucket[L]=[])).push(id);size++});
+  Object.keys(bucket).map(Number).forEach(L=>{const n=bucket[L].length;lens.push(L);weight[L]=Math.min(Math.sqrt(n),n/4.5);wsum+=weight[L]});
+  return{bucket,lens,weight,wsum,size}}
+const FULL=makePool();
 
 /* ---------- Randomizer ----------
    1. Word length: weighted round-robin. Each length earns credit every round
@@ -178,9 +359,8 @@ DEX.forEach((raw,i)=>{const id=i+1,n=raw.replace("*",""),L=n.length,v=VALID[L]||
    2. Pokémon: every length has its own shuffled deck, so nobody repeats until all
       names of that length were used. Names from the end of one deck go to the back
       half of the next, and a deck skips ahead to avoid the previous region.
-   Daily replays the same seeded rounds from day 1, so everyone gets the same answer. */
-const LENS=Object.keys(BUCKET).map(Number),WEIGHT={};let WSUM=0;
-LENS.forEach(L=>{const n=BUCKET[L].length;WEIGHT[L]=Math.min(Math.sqrt(n),n/4.5);WSUM+=WEIGHT[L]});
+   Daily replays the same seeded rounds from day 1 over the full Pokédex, so everyone
+   gets the same answer. Unlimited runs the same scheduler over the generations picked. */
 const JITTER=.35;
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -189,15 +369,16 @@ function newDeck(all,prev,r){if(!prev)return shuffled(all,r);
   const tail=new Set(prev.slice(-Math.floor(all.length/3))),d=shuffled(all.filter(id=>!tail.has(id)),r);
   for(const id of shuffled([...tail],r))d.splice(Math.ceil(d.length/2)+Math.floor(r()*(d.length/2+1)),0,id);return d}
 const newState=()=>({credit:{},pos:{},deck:{},last:0,lastR:-1});
-function draw(S,r,avoid){let best=0,top=-Infinity;
-  for(const L of LENS){S.credit[L]=(S.credit[L]||0)+WEIGHT[L];if(L===S.last)continue;
-    const sc=S.credit[L]+r()*WSUM*JITTER;if(sc>top){top=sc;best=L}}
-  S.credit[best]-=WSUM;
+function draw(S,r,avoid,P){P=P||FULL;let best=0,top=-Infinity;
+  for(const L of P.lens){S.credit[L]=(S.credit[L]||0)+P.weight[L];if(L===S.last)continue;
+    const sc=S.credit[L]+r()*P.wsum*JITTER;if(sc>top){top=sc;best=L}}
+  if(!best)best=P.lens[0];   // only one length left in the pool
+  S.credit[best]-=P.wsum;
   let d=S.deck[best],p=S.pos[best]||0;
-  if(!d||p>=d.length){d=S.deck[best]=newDeck(BUCKET[best],d,r);p=0}
+  if(!d||p>=d.length){d=S.deck[best]=newDeck(P.bucket[best],d,r);p=0}
   const ok=id=>regionOf(id)!==S.lastR&&id!==avoid;
   if(!ok(d[p]))for(let j=p+1;j<d.length;j++)if(ok(d[j])){[d[p],d[j]]=[d[j],d[p]];break}
-  if(d[p]===avoid){if(p+1<d.length)[d[p],d[p+1]]=[d[p+1],d[p]];else{d=S.deck[best]=newDeck(BUCKET[best],d,r);p=0}}
+  if(d[p]===avoid){if(p+1<d.length)[d[p],d[p+1]]=[d[p+1],d[p]];else{d=S.deck[best]=newDeck(P.bucket[best],d,r);p=0}}
   const id=d[p];S.pos[best]=p+1;S.last=best;S.lastR=regionOf(id);return id}
 
 const EPOCH=Date.UTC(2026,11,1);   // puzzle #1
@@ -215,19 +396,40 @@ const cap=s=>s.charAt(0)+s.slice(1).toLowerCase();
 let mode=ld("squirdle-mode","daily")==="unlimited"?"unlimited":"daily";
 let G,DAY,NO,cur="",anim=-1,busy=false;
 
+function pickLang(){const s=ld("squirdle-lang",null);if(L10N[s])return s;
+  for(const l of navigator.languages||[navigator.language||"en"]){const b=String(l).slice(0,2).toLowerCase();if(L10N[b])return b}return"en"}
+let lang=pickLang();
+const T=(k,...a)=>{const v=k in L10N[lang]?L10N[lang][k]:L10N.en[k];return typeof v==="function"?v(...a):v};
+
+const ALLG=[1,2,3,4,5,6,7,8,9];
+let gens=(g=>Array.isArray(g)&&g.length?ALLG.filter(x=>g.includes(x)):ALLG.slice())(ld("squirdle-gens",null));
+const genSig=g=>g.length===9?"all":g.join("");
+let gPool=null;
+function genPool(){const sig=genSig(gens);if(sig==="all")return FULL;
+  if(!gPool||gPool.sig!==sig){gPool=makePool(id=>gens.includes(genOf(id)));gPool.sig=sig}return gPool}
+const GCOUNT=ALLG.map(g=>ANSWERS.filter(id=>genOf(id)===g).length);
+function genLabel(g){if(g.length===9)return"Gen I–IX";const runs=[];
+  g.forEach(x=>{const r=runs[runs.length-1];if(r&&r[1]===x-1)r[1]=x;else runs.push([x,x])});
+  if(runs.length>3)return T("nGens",g.length);
+  return"Gen "+runs.map(([a,b])=>GENS[a-1][1]+(b>a?"–"+GENS[b-1][1]:"")).join(", ")}
+
 function unlimitedGame(next){const U=ld("squirdle-unlimited",{}),g=U.game;
   if(!next&&g&&g.id>=1&&g.id<=DEX.length&&Array.isArray(g.g))return g;
-  const S=U.s&&U.s.credit?U.s:newState(),id=draw(S,Math.random,dailyId(NO-1));
-  const game={id,g:[],done:false,won:false,hint:false};sv("squirdle-unlimited",{s:S,game});return game}
-function save(){const g={id:G.id,g:G.g,done:G.done,won:G.won,hint:G.hint};
+  const sig=genSig(gens);let S;
+  if(sig==="all")S=U.s&&U.s.credit?U.s:newState();
+  else S=U.f&&U.f.sig===sig&&U.f.s&&U.f.s.credit?U.f.s:newState();
+  const id=draw(S,Math.random,dailyId(NO-1),genPool());
+  if(sig==="all")U.s=S;else U.f={sig,s:S};
+  U.game={id,g:[],done:false,won:false,hint:false,sil:false};sv("squirdle-unlimited",U);return U.game}
+function save(){const g={id:G.id,g:G.g,done:G.done,won:G.won,hint:G.hint,sil:G.sil};
   if(mode==="daily")sv("squirdle-"+DAY,Object.assign({a:G.ans},g));
   else{const U=ld("squirdle-unlimited",{});U.game=g;sv("squirdle-unlimited",U)}}
 
 function start(next){cur="";anim=-1;busy=false;closeSheets();
   const now=new Date();DAY=ymd(now);NO=dayIndex(now)+1;
   if(mode==="daily"){const id=dailyId(NO-1),s=ld("squirdle-"+DAY,null);
-    G=s&&s.a===NAME(id)?{id,g:s.g||[],done:!!s.done,won:!!s.won,hint:!!(s.hint||s.h)}:{id,g:[],done:false,won:false,hint:false}}
-  else G=unlimitedGame(next);
+    G=s&&s.a===NAME(id)?{id,g:s.g||[],done:!!s.done,won:!!s.won,hint:!!(s.hint||s.h),sil:!!s.sil}:{id,g:[],done:false,won:false,hint:false,sil:false}}
+  else{G=unlimitedGame(next);G.sil=!!G.sil}
   G.ans=NAME(G.id);G.len=G.ans.length;
   document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
   buildBoard();render();renderInfo();if(G.done)finish(false)}
@@ -255,19 +457,103 @@ function render(){const rows=board.children;
   G.g.forEach(g=>{const s=score(g);[...g].forEach((ch,i)=>{if(!st[ch]||o[s[i]]>o[st[ch]])st[ch]=s[i]})});
   kb.querySelectorAll(".k").forEach(b=>{b.classList.remove("ok","pr","no");if(st[b.dataset.k])b.classList.add(st[b.dataset.k])})}
 
+/* ---------- hints: region and silhouette ---------- */
 const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const SHADE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>';
 const regionText=id=>{const R=REGIONS[regionOf(id)];return R[1]+" · Gen "+R[2]};
-function renderInfo(){$("len").textContent=G.len+" letters";const h=$("hint"),on=G.hint||G.done;
-  h.classList.toggle("on",on);h.disabled=on;h.innerHTML=PIN+"<span>"+(on?regionText(G.id):"Region hint")+"</span>";
-  h.setAttribute("aria-label",on?"Region: "+regionText(G.id):"Show region hint")}
+function renderInfo(){$("len").textContent=T("letters",G.len);
+  const h=$("hint"),on=G.hint||G.done;h.classList.toggle("on",on);h.disabled=on;
+  h.innerHTML=PIN+"<span>"+(on?regionText(G.id):T("region"))+"</span>";h.setAttribute("aria-label",on?T("regionAria",regionText(G.id)):T("regionShow"));
+  const s=$("sil");s.classList.toggle("on",G.sil);s.disabled=G.done&&!G.sil;
+  s.innerHTML=(G.sil?"<canvas width='44' height='44' aria-hidden='true'></canvas>":SHADE)+"<span>"+T("silhouette")+"</span>";
+  s.setAttribute("aria-label",G.sil?T("silAgain"):T("silShow"));
+  if(G.sil){const id=G.id;silMask(id).then(m=>{const c=s.querySelector("canvas");if(c&&G.id===id)paint(c,m,"#3a2300")},()=>{})}
+  const gb=$("gen");gb.hidden=mode!=="unlimited";$("genT").textContent=genLabel(gens);gb.setAttribute("aria-label",T("gensAria",genLabel(gens)))}
 $("hint").addEventListener("click",()=>{if(G.hint||G.done)return;G.hint=true;save();renderInfo()});
+
+/* The silhouette is drawn on a canvas from the official artwork, so the page never
+   shows (or links) the picture itself. Pixel sprite as fallback. */
+const ART="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/";
+let silC={id:0,p:null};
+function silMask(id){if(silC.id===id&&silC.p)return silC.p;
+  const urls=[ART+"other/official-artwork/"+id+".png",ART+id+".png"];
+  const p=new Promise((res,rej)=>{let i=0;
+    const next=()=>{if(i>=urls.length){rej(new Error("no image"));return}const pix=i>0,im=new Image();im.crossOrigin="anonymous";
+      im.onload=()=>{try{res(crop(im,pix))}catch(e){i++;next()}};im.onerror=()=>{i++;next()};im.src=urls[i]};next()});
+  silC={id,p};p.catch(()=>{if(silC.p===p)silC={id:0,p:null}});return p}
+function crop(im,pix){const S=400,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");x.imageSmoothingEnabled=!pix;
+  const k=Math.min(S/im.naturalWidth,S/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;x.drawImage(im,(S-w)/2,(S-h)/2,w,h);
+  const a=x.getImageData(0,0,S,S).data;let x0=S,y0=S,x1=-1,y1=-1;   // throws if the image is not CORS-clean
+  for(let y=0;y<S;y++)for(let X=0;X<S;X++)if(a[(y*S+X)*4+3]>24){if(X<x0)x0=X;if(X>x1)x1=X;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)throw new Error("empty");
+  const side=Math.max(x1-x0,y1-y0)+1,m=Math.round(side*.04),o=document.createElement("canvas");o.width=o.height=side+2*m;
+  const ox=o.getContext("2d");ox.imageSmoothingEnabled=!pix;ox.drawImage(c,x0,y0,x1-x0+1,y1-y0+1,m+(side-(x1-x0+1))/2,m+(side-(y1-y0+1))/2,x1-x0+1,y1-y0+1);return o}
+function paint(c,m,color){const r=c.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1),px=Math.round((r.width||c.width/2)*d);
+  c.width=c.height=px;const x=c.getContext("2d");x.imageSmoothingEnabled=true;x.clearRect(0,0,px,px);x.drawImage(m,0,0,px,px);
+  x.globalCompositeOperation="source-in";x.fillStyle=color;x.fillRect(0,0,px,px);x.globalCompositeOperation="source-over"}
+function openSil(){const id=G.id,box=$("wtp"),cv=$("silc");openSheet("silS");$("silErr").hidden=true;
+  cv.getContext("2d").clearRect(0,0,cv.width,cv.height);box.classList.remove("pop");box.classList.add("load");
+  silMask(id).then(m=>{if(G.id!==id)return;box.classList.remove("load");paint(cv,m,"#041820");void box.offsetWidth;box.classList.add("pop");renderInfo()},
+    ()=>{box.classList.remove("load");$("silErr").hidden=false})}
+$("sil").addEventListener("click",()=>{if(G.done&&!G.sil)return;if(!G.sil){G.sil=true;save();renderInfo()}openSil()});
+
+/* ---------- generations (Unlimited) ---------- */
+let draft=null;
+function renderGens(){$("gens").innerHTML=GENS.map((g,i)=>"<button type='button' data-g='"+(i+1)+"' aria-pressed='"+draft.includes(i+1)+"'><b>"+g[1]+"</b>"+g[2]+"</button>").join("");
+  const n=$("poolN");n.classList.remove("warn");n.textContent=T("pool",draft.reduce((s,g)=>s+GCOUNT[g-1],0));$("allG").disabled=draft.length===9}
+$("gen").addEventListener("click",()=>{draft=gens.slice();renderGens();openSheet("genS")});
+$("gens").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const g=+b.dataset.g;
+  if(draft.includes(g)){if(draft.length===1){const n=$("poolN");n.textContent=T("oneGen");n.classList.add("warn");buzz(40);return}draft=draft.filter(x=>x!==g)}
+  else draft=ALLG.filter(x=>x===g||draft.includes(x));renderGens()});
+$("allG").addEventListener("click",()=>{draft=ALLG.slice();renderGens()});
+function applyGens(){const d=draft;draft=null;if(!d||genSig(d)===genSig(gens))return;
+  gens=d;sv("squirdle-gens",gens);gPool=null;
+  if(mode!=="unlimited"){renderInfo();return}
+  if(!G.done&&!G.g.length&&!cur)start(true);else{renderInfo();if(!G.done)toast(T("gensNext"),2400)}}
+
+/* ---------- language ---------- */
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+function helpHTML(){const tl=T("tiles"),demo=[["EEVEE",0,"ok"],["ABSOL",2,"pr"],["DITTO",2,"no"]],col=["var(--aqua)","var(--shell)","var(--foam)"];
+  return"<p>"+T("helpIntro")+"</p>"+demo.map(([w,at,cls],i)=>"<div class='demo'>"+[...w].map((ch,j)=>"<div class='t"+(j===at?" "+cls:"")+"'>"+ch+"</div>").join("")+
+    "</div><small><b style='color:"+col[i]+"'>"+tl[i][0]+"</b>: "+tl[i][1]+"</small>").join("")+"<p>"+T("helpHints")+"</p><p>"+T("helpModes")+"</p>"}
+function applyLang(){const D=document.documentElement;D.lang=lang==="pt"?"pt-BR":lang;document.title=T("title");
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));
+  document.querySelectorAll("[data-ta]").forEach(e=>e.setAttribute("aria-label",T(e.dataset.ta)));
+  $("helpBody").innerHTML=helpHTML();$("lb").textContent=lang.toUpperCase();
+  const del=kb.querySelector('[data-k="DEL"]');if(del)del.setAttribute("aria-label",T("del"));
+  $("opts").innerHTML=Object.keys(L10N).map(k=>"<button type='button' lang='"+(k==="pt"?"pt-BR":k)+"' data-lang='"+k+"' aria-pressed='"+(k===lang)+"'>"+L10N[k].name+CHECK+"</button>").join("");
+  setPlaying(playing);if(G)renderInfo()}
+$("lb").addEventListener("click",()=>openSheet("langS"));
+$("opts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.lang;sv("squirdle-lang",lang);applyLang();closeSheets()});
+
+/* ---------- music: Pokémon mixes from sloppyboy radio ---------- */
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+let yt=null,ytLoading=false,playing=false,mixI=Math.min(Math.max(0,+ld("squirdle-mix",0)||0),Math.max(0,MUSIC.mixes.length-1));
+function setPlaying(on){playing=on;const b=$("mb");b.classList.toggle("playing",on);b.setAttribute("aria-label",T(on?"playing":"music"))}
+function renderMixes(){const box=$("mixes");box.hidden=MUSIC.mixes.length<2;
+  box.innerHTML=MUSIC.mixes.map((m,i)=>"<button type='button' data-i='"+i+"' aria-pressed='"+(i===mixI)+"'>"+PLAY+"<span></span></button>").join("");
+  box.querySelectorAll("span").forEach((s,i)=>s.textContent=MUSIC.mixes[i].t)}
+function playMix(i){mixI=i;sv("squirdle-mix",i);renderMixes();if(yt&&yt.loadVideoById)yt.loadVideoById(MUSIC.mixes[i].id)}
+$("mixes").addEventListener("click",e=>{const b=e.target.closest("button");if(b)playMix(+b.dataset.i)});
+function loadYT(){if(yt||ytLoading)return;
+  if(navigator.onLine===false){$("musOff").hidden=false;return}
+  ytLoading=true;$("musOff").hidden=true;
+  window.onYouTubeIframeAPIReady=()=>{const m=MUSIC.mixes[mixI];
+    yt=new YT.Player("ytp",{host:"https://www.youtube-nocookie.com",width:"100%",height:"100%",videoId:m?m.id:undefined,
+      playerVars:Object.assign({playsinline:1,rel:0,modestbranding:1},m?{}:{listType:"playlist",list:MUSIC.uploads}),
+      events:{onReady:e=>{try{e.target.getIframe().title=T("music");if($("musS").classList.contains("on"))e.target.playVideo()}catch(x){}},
+        onStateChange:e=>{setPlaying(e.data===1||e.data===3);if(e.data===0&&MUSIC.mixes.length>1)playMix((mixI+1)%MUSIC.mixes.length)}}})};
+  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;
+  s.onerror=()=>{ytLoading=false;s.remove();$("musOff").hidden=false};document.head.appendChild(s)}
+$("mb").addEventListener("click",()=>{openSheet("musS");loadYT()});
+$("chan").href=MUSIC.channel;renderMixes();
 
 /* ---------- keyboard ---------- */
 const BK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m17 9-5 6m0-6 5 6"/></svg>';
 [["QWERTYUIOP"],["ASDFGHJKL","mid"],["ZXCVBNM","end"]].forEach(([letters,kind])=>{const kr=document.createElement("div");kr.className="kr "+(kind||"");
   const keys=kind==="end"?["ENTER",...letters,"DEL"]:[...letters];
   keys.forEach(k=>{const b=document.createElement("button");b.className="k"+(k.length>1?" w":"");b.dataset.k=k;b.type="button";
-    if(k==="DEL"){b.innerHTML=BK;b.setAttribute("aria-label","Delete")}else b.textContent=k;
+    if(k==="DEL")b.innerHTML=BK;else b.textContent=k;
     b.addEventListener("pointerdown",e=>{e.preventDefault();b.classList.add("down");press(k)});   // instant on phones
     ["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>b.classList.remove("down")));
     b.addEventListener("click",e=>{if(!e.detail)press(k)});   // keyboard/assistive activation
@@ -282,9 +568,9 @@ function near(w){const list=Object.keys(VALID[G.len]||{});let best=null,bd=3;
 function press(k){if(G.done||busy||anyOpen())return;
   if(k==="DEL"||k==="Backspace")cur=cur.slice(0,-1);
   else if(k==="ENTER"||k==="Enter"){
-    if(cur.length<G.len){toast("Not enough letters");shake();return}
-    if(!VALID[G.len][cur]){const n=near(cur);toast(n?"Not a Pokémon. "+cap(n)+"?":"Not a Pokémon");shake();return}
-    if(G.g.includes(cur)){toast("Already tried "+cap(cur));shake();return}
+    if(cur.length<G.len){toast(T("notEnough"));shake();return}
+    if(!VALID[G.len][cur]){const n=near(cur);toast(n?T("didYouMean",cap(n)):T("notPoke"));shake();return}
+    if(G.g.includes(cur)){toast(T("already",cap(cur)));shake();return}
     G.g.push(cur);anim=G.g.length-1;cur="";
     if(G.g[anim]===G.ans)G.done=G.won=true;else if(G.g.length>=TRIES)G.done=true;
     save();busy=true;render();
@@ -296,24 +582,23 @@ function press(k){if(G.done||busy||anyOpen())return;
 /* ---------- results ---------- */
 const stats=()=>Object.assign({p:0,w:0,s:0,m:0,last:"",dist:[0,0,0,0,0,0]},ld("nintendle-stats",{}));
 function statsHTML(S,mine){const most=Math.max(1,...S.dist);
-  return "<div class='stats'><div><b>"+S.p+"</b><span>Played</span></div><div><b>"+(S.p?Math.round(S.w/S.p*100):0)+"%</b><span>Won</span></div><div><b>"+S.s+"</b><span>Streak</span></div><div><b>"+S.m+"</b><span>Best streak</span></div></div>"+
-    "<div class='dist' aria-label='Guess distribution'>"+S.dist.map((v,i)=>"<span>"+(i+1)+"</span><i class='"+(mine===i+1?"me":"")+"' style='width:"+Math.max(8,v/most*100)+"%'>"+v+"</i>").join("")+"</div>"}
-const ART="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/";
+  return "<div class='stats'><div><b>"+S.p+"</b><span>"+T("played")+"</span></div><div><b>"+(S.p?Math.round(S.w/S.p*100):0)+"%</b><span>"+T("winPct")+"</span></div><div><b>"+S.s+"</b><span>"+T("streak")+"</span></div><div><b>"+S.m+"</b><span>"+T("best")+"</span></div></div>"+
+    "<div class='dist' aria-label='"+T("dist")+"'>"+S.dist.map((v,i)=>"<span>"+(i+1)+"</span><i class='"+(mine===i+1?"me":"")+"' style='width:"+Math.max(8,v/most*100)+"%'>"+v+"</i>").join("")+"</div>"}
 const sprite=id=>"<img class='spr' alt='"+cap(G.ans)+"' data-id='"+id+"' src='"+ART+"other/official-artwork/"+id+".png' onerror='sprErr(this)'>";
 function sprErr(img){const n=+(img.dataset.n||0);img.dataset.n=n+1;   // artwork -> pixel sprite -> app icon
   if(n===0)img.src=ART+img.dataset.id+".png";else if(n===1)img.src="assets/icon.png";else img.onerror=null}
 function finish(first){
   if(first&&G.won)celebrate();else if(first)buzz([40,60,40]);
   const e=$("end"),nm=cap(G.ans);
-  let h="<div class='grab'></div>"+sprite(G.id)+"<h2>"+(G.won?nm+"!":"It was "+nm)+"</h2><div class='meta'>No. "+String(G.id).padStart(3,"0")+" · "+regionText(G.id)+"</div>"+
-    "<p>"+(G.won?"Solved in "+G.g.length+"/"+TRIES+(G.hint?" with the region hint":""):"Better luck with the next one")+"</p>";
-  if(mode==="unlimited"){e.innerHTML=h+"<button class='btn' type='button' id='nx'>Next Pokémon</button><button class='btn alt' type='button' id='sh'>Share</button>";
+  let h="<div class='grab'></div>"+sprite(G.id)+"<h2>"+(G.won?T("won",nm):T("lost",nm))+"</h2><div class='meta'>"+T("no")+" "+String(G.id).padStart(3,"0")+" · "+regionText(G.id)+"</div>"+
+    "<p>"+(G.won?T("solved",G.g.length,G.hint,G.sil):T("lostMsg"))+"</p>";
+  if(mode==="unlimited"){e.innerHTML=h+"<button class='btn' type='button' id='nx'>"+T("next")+"</button><button class='btn alt' type='button' id='sh'>"+T("share")+"</button>";
     openSheet("endS");$("nx").onclick=()=>start(true);$("sh").onclick=share;return}
   const S=stats();
   if(first&&S.last!==DAY){const y=new Date();y.setDate(y.getDate()-1);S.p++;
     if(G.won){S.w++;S.s=S.last===ymd(y)?S.s+1:1;S.m=Math.max(S.m,S.s);S.dist[G.g.length-1]++}else S.s=0;
     S.last=DAY;sv("nintendle-stats",S)}
-  e.innerHTML=h+statsHTML(S,G.won?G.g.length:0)+"<button class='btn' type='button' id='sh'>Share result</button><button class='btn alt' type='button' data-close>Close</button><small>Next Pokémon in <span id='cd'></span></small>";
+  e.innerHTML=h+statsHTML(S,G.won?G.g.length:0)+"<button class='btn' type='button' id='sh'>"+T("shareResult")+"</button><button class='btn alt' type='button' data-close>"+T("close")+"</button><small>"+T("nextIn")+" <span id='cd'></span></small>";
   openSheet("endS");$("sh").onclick=share;countdown()}
 let cdT;function countdown(){clearInterval(cdT);const tick=()=>{const el=$("cd");if(!el||!$("endS").classList.contains("on")){clearInterval(cdT);return}
   const n=new Date();if(ymd(n)!==DAY){clearInterval(cdT);start();return}
@@ -321,10 +606,10 @@ let cdT;function countdown(){clearInterval(cdT);const tick=()=>{const el=$("cd")
   el.textContent=[t/3600,t/60%60,t%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":")};tick();cdT=setInterval(tick,1000)}
 function shareText(){const grid=G.g.map(g=>score(g).map(x=>x==="ok"?"🟦":x==="pr"?"🟧":"⬛").join("")).join("\n");
   const url=/^https?:$/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,""):SITE;
-  return (mode==="daily"?"Squirdle #"+NO:"Squirdle Unlimited")+" "+(G.won?G.g.length:"X")+"/"+TRIES+" ("+G.len+" letters"+(G.hint?", region hint":"")+")\n"+grid+"\n"+url}
+  return (mode==="daily"?"Squirdle #"+NO:T("shareUnl"))+" "+(G.won?G.g.length:"X")+"/"+TRIES+" "+T("shareTags",G.len,G.hint,G.sil)+"\n"+grid+"\n"+url}
 function share(){const txt=shareText();
   if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({text:txt}).catch(()=>{});return}
-  try{navigator.clipboard.writeText(txt).then(()=>toast("Copied to clipboard"),()=>toast("Copy not available"))}catch(x){toast("Copy not available")}}
+  try{navigator.clipboard.writeText(txt).then(()=>toast(T("copied")),()=>toast(T("noCopy")))}catch(x){toast(T("noCopy"))}}
 function celebrate(){buzz([30,40,30]);const tt=board.children[G.g.length-1].children;
   [...tt].forEach((t,i)=>{t.style.animationDelay=i*.08+"s";t.classList.remove("rv");void t.offsetWidth;t.classList.add("bounce")});
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
@@ -334,13 +619,15 @@ function celebrate(){buzz([30,40,30]);const tt=board.children[G.g.length-1].chil
 /* ---------- sheets & input ---------- */
 const anyOpen=()=>!!document.querySelector(".scrim.on");
 let viaKeys=false;addEventListener("keydown",()=>viaKeys=true,true);addEventListener("pointerdown",()=>viaKeys=false,true);
-function openSheet(id){$(id).classList.add("on");const b=$(id).querySelector("button");if(b&&viaKeys)b.focus({preventScroll:true})}
-function closeSheets(){document.querySelectorAll(".scrim.on").forEach(s=>s.classList.remove("on"));clearInterval(cdT)}
+function openSheet(id){closeSheets();$(id).classList.add("on");const b=$(id).querySelector("button");if(b&&viaKeys)b.focus({preventScroll:true})}
+function closeSheets(){const gen=$("genS").classList.contains("on");
+  document.querySelectorAll(".scrim.on").forEach(s=>s.classList.remove("on"));clearInterval(cdT);
+  if(gen)applyGens()}
 document.addEventListener("click",e=>{const btn=e.target.closest("button");if(btn&&e.detail)btn.blur();   // mouse/touch clicks don't keep focus, so Enter still submits
-  if(e.target.classList.contains("scrim")||e.target.hasAttribute("data-close"))closeSheets()});
+  if(e.target.classList.contains("scrim")||e.target.closest("[data-close]"))closeSheets()});
 $("hb").onclick=()=>openSheet("helpS");
 $("sb").onclick=()=>{if(G.done&&mode==="daily"){finish(false);return}
-  $("end").innerHTML="<div class='grab'></div><h2>Your daily stats</h2>"+statsHTML(stats(),0)+"<button class='btn alt' type='button' data-close>Close</button>";openSheet("endS")};
+  $("end").innerHTML="<div class='grab'></div><h2>"+T("yourStats")+"</h2>"+statsHTML(stats(),0)+"<button class='btn alt' type='button' data-close>"+T("close")+"</button>";openSheet("endS")};
 $("mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.m===mode)return;
   mode=b.dataset.m;sv("squirdle-mode",mode);start()});
 document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
@@ -353,6 +640,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&mode==="d
 
 /* forget finished daily boards from other days */
 try{Object.keys(localStorage).forEach(k=>{if(/^squirdle-\d{4}-\d\d-\d\d$/.test(k)&&k!=="squirdle-"+ymd(new Date()))localStorage.removeItem(k)})}catch(e){}
+applyLang();
 start();
 if(!ld("squirdle-seen-help",0)){sv("squirdle-seen-help",1);openSheet("helpS")}
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
